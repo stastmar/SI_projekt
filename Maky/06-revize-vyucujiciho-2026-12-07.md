@@ -37,3 +37,29 @@ Tento záznam převádí připomínky z PR #4 do úkolů mobilní části. Nezna
 - Architektura autentizace: OIDC, nebo vlastní autentizace.
 
 **Poznámka:** jde o technické dopady revize vyučujícího, nikoli o klinické doporučení. Hodnoty a postupy pro pacienta musí potvrdit ošetřující lékař a tým.
+
+## Stav po vyplnění týmového dotazníku
+
+Týmový dotazník uzavřel část dříve otevřených funkčních rozhodnutí:
+- Alerty: týdenní přehled, pacientské upozornění při vysokém výsledku, při opakování vysokého výsledku a výrazném rozdílu během dne; export přehledu pro lékaře.
+- Neaktivita: podle individuálního naplánovaného termínu a tolerance v řádu hodin, nikoli pevně 3/14 dní.
+- Tep: ukládat dolní a horní limit.
+- Režim: lékař určuje četnost/režim, pacient volí konkrétní dny; týden před kontrolou se automaticky naplánuje měření.
+- Seance: vždy dvě měření, obě se ukládají; neúplná dvojice se doplní.
+- Poznámka k měření: ano, ukládá se a je dostupná lékaři.
+- Léky a hmotnost: ano; léky pro lékaře, hmotnost může upravovat pacient.
+- Autentizace: vlastní registrace/přihlášení, bez OIDC.
+- NIS: pacient může začít lokálním účtem a později jej lékař propojí se záznamem v NIS; technický postup propojení není rozhodnut.
+
+Automatická kontrola zmeškaných termínů poběží pomocí scheduleru.
+
+### Zbývající otevřené závislosti
+
+1. Lékař/tým musí určit klinické prahy pro vysoký tlak a tep, význam „výrazného rozdílu“ a přesný text pacientského upozornění.
+2. Je třeba definovat výpočet týdenního přehledu a zda/za jakých podmínek se některá z dvojice hodnot vyřazuje. Dotazník určil, že obě hodnoty se ukládají, nikoli algoritmus průměrování.
+3. Je třeba určit přesnou toleranci po plánovaném měření (dotazník uvádí řád hodin).
+4. Ema/API/DB musí doplnit režim, termíny, seance, pořadí měření, poznámku, tepové limity, léky, hmotnost a podporu exportu.
+5. Je třeba specifikovat bezpečné propojení lokálního účtu s identitou v NIS a odpovědnost integrátora.
+6. Před finálním GUI potvrdit přesné pokyny k měření (klid před měřením a čas vůči lékům/aktivitě) s lékařem.
+
+Účastníci rozhodování nebyli v podkladu uvedeni a nejsou zde doplňováni.
