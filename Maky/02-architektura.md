@@ -27,3 +27,16 @@ Bezpečnost, GDPR a audit se řídí [společnou kapitolou](../spolecny/06_Bezpe
 
 ## Upřesnění podle společné tabulky
 BP-01: access token nejvýše 15 minut, refresh token Keychain/Keystore. BP-02: zámek po 5 minutách, PIN/biometrie, vzdálené zneplatnění tokenů. BP-04: pouze potvrzený spárovaný tlakoměr. BP-15: neodeslaná měření uchovat nejméně 30 dní. BP-13 a FP-A14 (změnové znění): lokálně vyhodnotit kritickou hranici lékaře a zobrazit jeho schválené pokyny i offline; cache musí obsahovat verzi a stáří limitů a pokynů. Postup při nedostupné cache a klinická pravidla potvrdit s týmem. HTTP 429 respektuje Retry-After, pokud je dostupný, a zachová frontu. TLS nejméně 1.2 (BP-06).
+
+
+## Dopady revize vyučujícího z 7. 12. 2026
+
+Před implementací je nutné sladit datový kontrakt mobilní aplikace s ER/API v2:
+
+- **Měření:** doplnit rozhodnutí, zda JSON měření obsahuje poznámku pacienta, seanceId, pořadí měření a příznak vyřazení z průměru. Dvojice ranních/večerních měření musí být reprezentovatelná bez ztráty vazby.
+- **Režim a kontrola:** aplikace potřebuje načítat verzovaný režim měření a datum další kontroly, aby připomínky odpovídaly pokynu lékaře. V aktuálním ER/API tato data nemají potvrzené úložiště ani endpoint.
+- **Alerty a offline režim:** pravidla týdenního průměru, urgentního jednotlivého měření a pokynů pro pacienta musí mít jediný zdroj pravdy v API/klinické konfiguraci. Offline cache musí nést verzi a stáří pravidel; při chybějící či zastaralé cache aplikace nesmí prezentovat neověřený limit jako platný.
+- **Léky a hmotnost:** současná lokální entita ani API je nepřenáší. Případné rozšíření vyžaduje návrh dat, oprávnění a endpointů napříč rolemi.
+- **Autentizace:** komponentový diagram uvádí OIDC/TOTP, zatímco API/DB vlastní login, heslo a MFA. Tým musí zvolit jednu variantu; mobilní klient nemůže současně implementovat obě jako závazný kontrakt.
+
+Žádná z těchto změn se nepovažuje za implementovanou, dokud ji nepotvrdí odpovědné role a společná dokumentace.
