@@ -32,3 +32,19 @@ Revize vyučujícího upozornila na rozpory mezi mobilní aplikací, portálem, 
 - **Tepové limity:** portálová revize upozorňuje, že limity tepu nejsou v ER/API modelu. Mobilní aplikace proto nemá zobrazovat neodsouhlasené tepové alarmy.
 
 Podrobnosti a odpovědnosti jsou v [dopadu revize vyučujícího na roli 1](06-revize-vyucujiciho-2026-12-07.md). Klinická pravidla zůstávají podmíněná společným potvrzením.
+
+## Aktualizace podle vyplněného týmového dotazníku
+
+Následující rozhodnutí nahrazují starší otevřené návrhy v tomto dokumentu; technická a klinická pravidla se musí propsat do společného ER/API a potvrdit odpovědnými rolemi:
+
+- Lékařský přehled bude založen na týdenním přehledu měření. Pacient dostane upozornění a doporučení kontaktovat lékaře při vysokém výsledku. Zohlední se také opakovaně vysoký výsledek při dalším měření a výrazný rozdíl mezi měřeními v jednom dni. Přehled bude možné exportovat pro lékaře.
+- Konkrétní hranice „vysoké hodnoty“ a „výrazného rozdílu“ nejsou tímto dotazníkem určeny; stanoví je lékař/tým. Mobilní aplikace nesmí tyto klinické hranice svévolně definovat.
+- Upozornění na chybějící měření se řídí individuálně naplánovaným termínem. Má vzniknout po uplynutí nastavené tolerance v řádu hodin, nikoli po pevném počtu 3/14 dní.
+- Lékař nastavuje režim a četnost měření. Pacient si v kalendáři volí konkrétní dny v rámci tohoto režimu. Při naplánované kontrole se automaticky naplánuje měření týden před kontrolou.
+- Při každém plánovaném měření pacient provede dvě měření za sebou; obě hodnoty se ukládají. Pokud nejsou k dispozici dvě platná měření, pacient doplní další měření. Způsob výpočtu souhrnné hodnoty musí ještě potvrdit lékař/tým.
+- Pacient může přidat poznámku k měření; poznámka se ukládá a je dostupná lékaři.
+- Aplikace eviduje léky pro potřeby lékaře a hmotnost pacienta, kterou může pacient upravovat. Konkrétní datová pole a oprávnění musí být doplněna do ER/API.
+- Použije se vlastní registrace a přihlášení, nikoli OIDC. Pacient může začít s lokálním účtem v aplikaci; později jej lékař propojí se záznamem pacienta v NIS. Technický způsob propojení zůstává otevřený.
+- Kontrola chybějících měření poběží automaticky pomocí plánované úlohy (scheduler).
+
+Tyto body jsou týmovým funkčním zadáním, nikoli klinickým schválením konkrétních limitů či pokynů.
