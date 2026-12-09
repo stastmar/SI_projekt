@@ -34,3 +34,14 @@ GUI-10 musí fungovat offline podle FP-A14/BP-13, s pokyny lékaře a informací
 - **Léky a hmotnost:** nejsou v aktuálním rozsahu mobilního GUI; případné obrazovky přidat až po týmovém rozhodnutí a doplnění API/ER.
 
 GUI-31 (pohybová aktivita) zůstává samostatným návrhem k odsouhlasení; revize vyučujícího nemění jeho ilustrační charakter.
+
+## Aktualizace GUI podle týmového dotazníku
+
+- **Měření:** průvodce vždy vyžádá dvě měření za sebou a uloží obě; při neúplné dvojici vyzve k doplnění další hodnoty. Obě hodnoty budou viditelné v detailu seance.
+- **Kalendář a připomínky:** lékař stanoví četnost/režim; pacient vybírá konkrétní dny v kalendáři. Při naplánování kontroly se automaticky připraví měření týden před ní. Upozornění na zmeškaný termín vychází z individuálního termínu a tolerance v řádu hodin.
+- **Upozornění:** při vysokém výsledku aplikace zobrazí upozornění a doporučení kontaktovat lékaře; zohlední se také opakování vysokého výsledku a výrazný rozdíl mezi měřeními během dne. Týdenní přehled lze připravit/exportovat pro lékaře. Text a klinické prahy musí být schválené.
+- **Poznámka:** obrazovka měření umožní připojit poznámku, která se zobrazí v historii a lékařském přehledu.
+- **Léky a hmotnost:** doplnit evidenci léků pro lékaře a záznam hmotnosti upravitelný pacientem; obrazovky se navrhnou až po potvrzení datových polí a oprávnění.
+- **Účet:** vlastní registrace a přihlášení. Aplikace musí počítat s pozdějším propojením účtu s NIS; průběh propojení zatím není specifikován.
+
+Konkrétní limity tlaku/tepu, pravidlo týdenního průměru a text urgentních instrukcí nesmí být v GUI natvrdo bez odborného schválení.
