@@ -66,3 +66,4 @@ Jde o návrh testů, nikoli o provedené testování. Otevřené body a jejich v
 | Registrace a NIS | Pacient založí účet v aplikaci a později se bezpečně propojí s identitou pacienta v NIS; konkrétní integrační postup je otevřený. |
 
 Testovací scénáře jsou návrhem. Výpočet týdenního průměru, klinické prahy, tolerance upozornění a algoritmus případného vyřazení měření musí být specifikovány před implementačním testováním.
+\n\n| Minimální četnost | Základní režim nabízí nejméně dva měřicí dny týdně; lékař může četnost individuálně změnit. |\n| Tři upozornění | Při nesplnění naplánovaného termínu systém zajistí tři upozornění podle konfigurovaného časování. |\n
