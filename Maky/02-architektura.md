@@ -40,3 +40,17 @@ Před implementací je nutné sladit datový kontrakt mobilní aplikace s ER/API
 - **Autentizace:** komponentový diagram uvádí OIDC/TOTP, zatímco API/DB vlastní login, heslo a MFA. Tým musí zvolit jednu variantu; mobilní klient nemůže současně implementovat obě jako závazný kontrakt.
 
 Žádná z těchto změn se nepovažuje za implementovanou, dokud ji nepotvrdí odpovědné role a společná dokumentace.
+
+## Aktualizace datového návrhu podle týmového dotazníku
+
+Datový model mobilní části musí nově počítat s:
+- individuálním plánem měření (četnost, vybrané dny, čas/termín, tolerance upozornění) a datem kontroly; týden před kontrolou se automaticky založí plán měření;
+- dvojicí měření v rámci jedné plánované seance, včetně identifikace seance a pořadí; obě hodnoty se uchovají;
+- poznámkou pacienta připojenou k měření;
+- dolní a horní mezí tepové frekvence;
+- evidencí léků určenou lékaři a historií hmotnosti upravovanou pacientem;
+- vlastním účtem aplikace a pozdějším propojením účtu s identitou pacienta v NIS.
+
+Alertová logika vychází z týdenního přehledu, ale jednotlivé vysoké měření i opakovaně vysoké měření a výrazný rozdíl v rámci dne mají vyvolat pacientské upozornění s doporučením kontaktovat lékaře. Lékař má mít možnost týdenní přehled exportovat. Přesné klinické prahy, výpočet týdenního souhrnu a tolerance po plánovaném termínu musí dodat/potvrdit lékař a společný tým. Scheduler má kontrolovat nesplněné naplánované termíny.
+
+Jde o požadavky na doplnění společného ER/API, nikoli o tvrzení, že současné endpointy tyto údaje již podporují. Mobilní aplikace nesmí obcházet WEB API ani přistupovat přímo do DB/NIS.
