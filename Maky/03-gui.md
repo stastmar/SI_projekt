@@ -22,3 +22,15 @@ Barvy hodnot vycházejí z individuálních limitů, nikoli pevných hranic; sta
 
 ## Doplnění podle společných požadavků
 GUI-10 musí fungovat offline podle FP-A14/BP-13, s pokyny lékaře a informací o kontaktování zdravotnické pomoci. GUI-06: z karty Životospráva klepnout na energetický nápoj, vybrat množství, uložit (A-03); GUI-16 doplnit kávu. GUI-07: upozornění na nové doporučení bez zdravotních údajů. GUI-08: klid, manžeta, dvě měření. GUI-09: ráno a večer. GUI-12/21: zámek po 5 minutách. GUI-29 zůstává podmíněné backendem. GUI-31 je nový návrh k odsouhlasení, nikoli již schválená obrazovka.
+
+
+## Úpravy čekající na sjednocení po revizi 7. 12. 2026
+
+- **Měření a detail historie:** rozhodnout o poli poznámky pacienta a zobrazení seance dvou měření (včetně označení, které měření vstupuje do průměru).
+- **Připomínky:** obrazovka nastavení musí vycházet z lékařem nastaveného režimu a data kontroly; dokud je API neposkytuje, nesmí aplikace zobrazovat smyšlený režim jako předepsaný.
+- **Urgentní jednotlivé měření:** pacientovi zobrazit pouze týmově schválený bezpečnostní pokyn. Rozhodnutí, zda vzniká lékařský alert, zda se používá týdenní průměr a zda se cokoliv eskaluje, musí být jednotné s portálem/API.
+- **Dny bez měření:** v portálu se objevují rozdílné hodnoty 3 a 14 dní; návrh mobilní aplikace má vycházet z jednotného potvrzeného nastavení, nikoli z pevně zakódované hodnoty.
+- **Tep:** neuvádět barevné alarmové stavy podle tepu, dokud ER/API nebude obsahovat schválené limity.
+- **Léky a hmotnost:** nejsou v aktuálním rozsahu mobilního GUI; případné obrazovky přidat až po týmovém rozhodnutí a doplnění API/ER.
+
+GUI-31 (pohybová aktivita) zůstává samostatným návrhem k odsouhlasení; revize vyučujícího nemění jeho ilustrační charakter.
