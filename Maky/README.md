@@ -10,3 +10,5 @@ Výstupem je návrhová dokumentace, nikoli aplikace.
 - [Diagramy](diagramy/README.md)
 
 Starý zdrojový projekt je obnovitelný z [předchozího commitu](https://github.com/stastmar/SI_projekt/tree/0a32a052686f9f42db87ccfcd057c2770db213d7/Maky/HypertenzeApp). Původní Word s 30 náhledy je zachován; GUI-31 je samostatný grafický doplněk. Klinické otázky a ověření společných binárních dokumentů zůstávají otevřené.
+
+- [Dopady revize vyučujícího 7. 12. 2026](06-revize-vyucujiciho-2026-12-07.md)
