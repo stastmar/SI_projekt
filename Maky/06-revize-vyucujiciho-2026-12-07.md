@@ -63,3 +63,4 @@ Automatická kontrola zmeškaných termínů poběží pomocí scheduleru.
 6. Před finálním GUI potvrdit přesné pokyny k měření (klid před měřením a čas vůči lékům/aktivitě) s lékařem.
 
 Účastníci rozhodování nebyli v podkladu uvedeni a nejsou zde doplňováni.
+\n\n### Doplnění po upřesnění četnosti a připomínek\n- Základní režim: nejméně dva měřicí dny týdně; lékař může četnost individuálně upravit.\n- Každá měřicí seance obsahuje dvě měření za sebou a obě hodnoty se ukládají.\n- Při nesplnění naplánovaného termínu systém odešle tři upozornění. Přesné časové rozestupy jsou konfigurační parametr.\n
