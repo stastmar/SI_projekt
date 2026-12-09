@@ -24,3 +24,34 @@ Aktivita a životospráva se odesílají na /pacienti/{id}/aktivity a /zivotospr
 ## DFD a bezpečnost
 F1: tlak, puls, identifikátor a dostupný příznak rytmu z BLE; ruční vstup životosprávy od pacienta. F2: měření, aktivita, životospráva a potvrzení přečtení přes HTTPS s tokenem. F3: potvrzení uložení, historie, limity a doporučení. Upřesnění společného DFD předat týmu.
 Bezpečnost, GDPR a audit se řídí [společnou kapitolou](../spolecny/06_Bezpecnost_GDPR.docx); tokeny a zdravotní cache musí být chráněné, logy bez citlivých údajů. Retence NFP-16 zůstává otevřená.
+
+## Upřesnění podle společné tabulky
+BP-01: access token nejvýše 15 minut, refresh token Keychain/Keystore. BP-02: zámek po 5 minutách, PIN/biometrie, vzdálené zneplatnění tokenů. BP-04: pouze potvrzený spárovaný tlakoměr. BP-15: neodeslaná měření uchovat nejméně 30 dní. BP-13 a FP-A14 (změnové znění): lokálně vyhodnotit kritickou hranici lékaře a zobrazit jeho schválené pokyny i offline; cache musí obsahovat verzi a stáří limitů a pokynů. Postup při nedostupné cache a klinická pravidla potvrdit s týmem. HTTP 429 respektuje Retry-After, pokud je dostupný, a zachová frontu. TLS nejméně 1.2 (BP-06).
+
+
+## Dopady revize vyučujícího z 7. 12. 2026
+
+Před implementací je nutné sladit datový kontrakt mobilní aplikace s ER/API v2:
+
+- **Měření:** doplnit rozhodnutí, zda JSON měření obsahuje poznámku pacienta, seanceId, pořadí měření a příznak vyřazení z průměru. Dvojice ranních/večerních měření musí být reprezentovatelná bez ztráty vazby.
+- **Režim a kontrola:** aplikace potřebuje načítat verzovaný režim měření a datum další kontroly, aby připomínky odpovídaly pokynu lékaře. V aktuálním ER/API tato data nemají potvrzené úložiště ani endpoint.
+- **Alerty a offline režim:** pravidla týdenního průměru, urgentního jednotlivého měření a pokynů pro pacienta musí mít jediný zdroj pravdy v API/klinické konfiguraci. Offline cache musí nést verzi a stáří pravidel; při chybějící či zastaralé cache aplikace nesmí prezentovat neověřený limit jako platný.
+- **Léky a hmotnost:** současná lokální entita ani API je nepřenáší. Případné rozšíření vyžaduje návrh dat, oprávnění a endpointů napříč rolemi.
+- **Autentizace:** komponentový diagram uvádí OIDC/TOTP, zatímco API/DB vlastní login, heslo a MFA. Tým musí zvolit jednu variantu; mobilní klient nemůže současně implementovat obě jako závazný kontrakt.
+
+Žádná z těchto změn se nepovažuje za implementovanou, dokud ji nepotvrdí odpovědné role a společná dokumentace.
+
+## Aktualizace datového návrhu podle týmového dotazníku
+
+Datový model mobilní části musí nově počítat s:
+- individuálním plánem měření (četnost, vybrané dny, čas/termín, tolerance upozornění) a datem kontroly; týden před kontrolou se automaticky založí plán měření;
+- dvojicí měření v rámci jedné plánované seance, včetně identifikace seance a pořadí; obě hodnoty se uchovají;
+- poznámkou pacienta připojenou k měření;
+- dolní a horní mezí tepové frekvence;
+- evidencí léků určenou lékaři a historií hmotnosti upravovanou pacientem;
+- vlastním účtem aplikace a pozdějším propojením účtu s identitou pacienta v NIS.
+
+Alertová logika vychází z týdenního přehledu, ale jednotlivé vysoké měření i opakovaně vysoké měření a výrazný rozdíl v rámci dne mají vyvolat pacientské upozornění s doporučením kontaktovat lékaře. Lékař má mít možnost týdenní přehled exportovat. Přesné klinické prahy, výpočet týdenního souhrnu a tolerance po plánovaném termínu musí dodat/potvrdit lékař a společný tým. Scheduler má kontrolovat nesplněné naplánované termíny.
+
+Jde o požadavky na doplnění společného ER/API, nikoli o tvrzení, že současné endpointy tyto údaje již podporují. Mobilní aplikace nesmí obcházet WEB API ani přistupovat přímo do DB/NIS.
+\n\n### Minimální četnost a připomínky\nPlán měření musí podporovat nejméně dva měřicí dny týdně jako základní režim, s možností individuální změny lékařem. Každá plánovaná seance obsahuje dvě po sobě jdoucí hodnoty. Scheduler vyhodnotí nesplněný termín a zajistí tři upozornění; přesné rozestupy upozornění jsou konfigurační parametr.\n
