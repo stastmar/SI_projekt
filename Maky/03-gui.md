@@ -45,3 +45,4 @@ GUI-31 (pohybová aktivita) zůstává samostatným návrhem k odsouhlasení; re
 - **Účet:** vlastní registrace a přihlášení. Aplikace musí počítat s pozdějším propojením účtu s NIS; průběh propojení zatím není specifikován.
 
 Konkrétní limity tlaku/tepu, pravidlo týdenního průměru a text urgentních instrukcí nesmí být v GUI natvrdo bez odborného schválení.
+\n\n### Minimální četnost a připomínky\nV kalendáři je jako základní režim nastaveno nejméně dva měřicí dny týdně; lékař může režim změnit podle pacienta. Každá seance obsahuje dvě měření za sebou. Při zmeškání termínu aplikace zobrazí tři upozornění podle plánu dodaného systémem. Konkrétní časování upozornění není v návrhu pevně stanoveno.\n
