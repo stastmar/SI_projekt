@@ -51,3 +51,18 @@ Pouze syntetická data (NFP-14). Jde o kontrolu návrhu, nikoli provedené funk�
 | Léky a hmotnost | Testovat až po rozhodnutí o rozsahu, datovém modelu, API a oprávněních. |
 
 Jde o návrh testů, nikoli o provedené testování. Otevřené body a jejich vlastníci jsou uvedeni v [dopadu revize vyučujícího](06-revize-vyucujiciho-2026-12-07.md).
+
+## Doplňující scénáře podle týmového dotazníku
+
+| Scénář | Očekávaný výsledek |
+|---|---|
+| Dvojice měření | Plánovaná seance vyžaduje dvě měření; obě se uloží se společným ID seance a pořadím. Neúplná seance vyzve k doplnění. |
+| Poznámka k měření | Poznámka se uloží spolu s měřením a je dostupná v lékařském přehledu. |
+| Individuální plán | Připomínky odpovídají četnosti/režimu lékaře a dnům zvoleným pacientem; kontrola založí plán měření týden před termínem. |
+| Zmeškaný termín | Scheduler vyhodnotí nesplněný plánovaný termín po uplynutí konfigurované tolerance v řádu hodin. |
+| Upozornění na tlak | Pacient dostane schválené upozornění při vysokém výsledku, opakování vysokého výsledku a výrazném rozdílu v rámci dne; týdenní přehled lze exportovat lékaři. |
+| Tepové limity | Dolní a horní limit se načtou z API; aplikace je nezakóduje napevno. |
+| Léky a hmotnost | Oprávnění odpovídají rolím: léky jsou určeny lékaři, hmotnost může upravovat pacient. |
+| Registrace a NIS | Pacient založí účet v aplikaci a později se bezpečně propojí s identitou pacienta v NIS; konkrétní integrační postup je otevřený. |
+
+Testovací scénáře jsou návrhem. Výpočet týdenního průměru, klinické prahy, tolerance upozornění a algoritmus případného vyřazení měření musí být specifikovány před implementačním testováním.
