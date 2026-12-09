@@ -48,3 +48,4 @@ Následující rozhodnutí nahrazují starší otevřené návrhy v tomto dokume
 - Kontrola chybějících měření poběží automaticky pomocí plánované úlohy (scheduler).
 
 Tyto body jsou týmovým funkčním zadáním, nikoli klinickým schválením konkrétních limitů či pokynů.
+\n\n### Upřesnění minimální četnosti a připomínek\nZákladní režim počítá nejméně se dvěma měřicími dny týdně. Lékař může četnost upravit podle konkrétního pacienta. V jednom měřicím dni se v rámci každé plánované seance pořizují dvě měření za sebou. Při nesplnění naplánovaného měření systém odešle tři upozornění; jejich přesné časové rozestupy určí konfigurace systému. Nejde o pevné pravidlo 3/14 dní bez měření.\n
