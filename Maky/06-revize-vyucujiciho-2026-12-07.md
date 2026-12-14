@@ -37,4 +37,4 @@ Tento dokument eviduje dopady revize na pacientskou mobilní aplikaci. Klinická
 
 Tato větev obsahuje návrhovou dokumentaci mobilní aplikace, GUI, diagramy a návrh testů. Neobsahuje hotovou mobilní implementaci ani provedené funkční/integrační testy. Mobilní aplikace nepřistupuje přímo do DB/NIS a nepřebírá odpovědnost integrátora.
 
-Před sloučením je nutné, aby role 3 a portálová část převzaly klinický přehled jako společný zdroj pravdy a promítly jej do svých rozhraní a dokumentů.
+Návrhové soubory role 3 (ER/API) a portálový stavový diagram byly v této větvi sladěny s klinickým přehledem. Starší binární Word popis alertu a rastrový náhled portálu nebyly touto textovou úpravou regenerovány; pro další prezentaci se mají obnovit podle nového klinického přehledu a dokumentu Sabi/Klinicke_dopady_konzultace_2611.md. Implementace endpointů ani běh testů nejsou tímto potvrzeny.
