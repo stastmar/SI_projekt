@@ -41,17 +41,23 @@ Před implementací je nutné sladit datový kontrakt mobilní aplikace s ER/API
 
 Žádná z těchto změn se nepovažuje za implementovanou, dokud ji nepotvrdí odpovědné role a společná dokumentace.
 
-## Aktualizace datového návrhu podle týmového dotazníku
+## Datový návrh podle lékařské konzultace
 
-Datový model mobilní části musí nově počítat s:
-- individuálním plánem měření (četnost, vybrané dny, čas/termín, tolerance upozornění) a datem kontroly; týden před kontrolou se automaticky založí plán měření;
-- dvojicí měření v rámci jedné plánované seance, včetně identifikace seance a pořadí; obě hodnoty se uchovají;
-- poznámkou pacienta připojenou k měření;
-- dolní a horní mezí tepové frekvence;
-- evidencí léků určenou lékaři a historií hmotnosti upravovanou pacientem;
-- vlastním účtem aplikace a pozdějším propojením účtu s identitou pacienta v NIS.
+Mobilní datový model a kontrakt API musí umožnit:
+- dvě měření v jedné seanci, s odstupem 1–2 minut, se zachováním obou hodnot, pořadí a společné identifikace seance;
+- poznámku k měření a čas měření;
+- lékařem nastavený individuální režim a datum kontroly;
+- týdenní výstup s denními hodnotami, časy, poznámkami, přehledem energetických nápojů a soli a orientační statistikou;
+- historické týdenní souhrny pro vzájemné porovnání;
+- přehled léků a hmotnosti v souladu s oprávněními: léky na hypertenzi zapisuje lékař, ostatní léky pacient; hmotnost upravuje lékař podle posledního vážení.
 
-Alertová logika vychází z týdenního přehledu, ale jednotlivé vysoké měření i opakovaně vysoké měření a výrazný rozdíl v rámci dne mají vyvolat pacientské upozornění s doporučením kontaktovat lékaře. Lékař má mít možnost týdenní přehled exportovat. Přesné klinické prahy, výpočet týdenního souhrnu a tolerance po plánovaném termínu musí dodat/potvrdit lékař a společný tým. Scheduler má kontrolovat nesplněné naplánované termíny.
+Klinické výpočty a upozornění:
+- lékařský alert se vyhodnocuje z průměru několika po sobě jdoucích dnů (ráno a večer); pro komunikaci postačí také průměr za 3 dny, běžným výstupem je týdenní průměr;
+- při tlaku ≥ 180/110 se pacientovi zobrazí pokyn ihned volat 155 a vzniká urgentní alert lékaři; bez eskalace na zástupce;
+- alert lékaři při neaktivitě nastává po 14 dnech bez měření;
+- výchozí dolní hranice: tlak ≤ 110/70 a tep ≤ 55; horní hranice tepu ≥ 100.
 
-Jde o požadavky na doplnění společného ER/API, nikoli o tvrzení, že současné endpointy tyto údaje již podporují. Mobilní aplikace nesmí obcházet WEB API ani přistupovat přímo do DB/NIS.
-\n\n### Minimální četnost a připomínky\nPlán měření musí podporovat nejméně dva měřicí dny týdně jako základní režim, s možností individuální změny lékařem. Každá plánovaná seance obsahuje dvě po sobě jdoucí hodnoty. Scheduler vyhodnotí nesplněný termín a zajistí tři upozornění; přesné rozestupy upozornění jsou konfigurační parametr.\n
+Postup měření: ráno a večer před léky, dvě měření po sobě s odstupem 1–2 minut, předtím 5 minut klidu vsedě s opřenými zády a bez fyzické námahy půl hodiny před měřením.
+
+Týmové návrhy „nejméně dva měřicí dny týdně“ a „tři připomínky po zmeškaném termínu“ nejsou v lékařské konzultaci potvrzeny. Nesmí být prezentovány jako klinické pravidlo ani nahrazovat 14denní alert. Přesná reprezentace dat a endpointy vyžadují koordinaci s rolí API/DB. Mobilní aplikace nikdy nepřistupuje přímo do DB ani NIS; propojení s NIS je odpovědností integrátora.
+
