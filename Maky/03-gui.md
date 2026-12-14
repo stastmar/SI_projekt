@@ -31,7 +31,7 @@ GUI-10 musí fungovat offline podle FP-A14/BP-13, s pokyny lékaře a informací
 - **Urgentní jednotlivé měření:** pacientovi zobrazit pouze týmově schválený bezpečnostní pokyn. Rozhodnutí, zda vzniká lékařský alert, zda se používá týdenní průměr a zda se cokoliv eskaluje, musí být jednotné s portálem/API.
 - **Dny bez měření:** v portálu se objevují rozdílné hodnoty 3 a 14 dní; návrh mobilní aplikace má vycházet z jednotného potvrzeného nastavení, nikoli z pevně zakódované hodnoty.
 - **Tep:** neuvádět barevné alarmové stavy podle tepu, dokud ER/API nebude obsahovat schválené limity.
-- **Léky a hmotnost:** nejsou v aktuálním rozsahu mobilního GUI; případné obrazovky přidat až po týmovém rozhodnutí a doplnění API/ER.
+- **Léky a hmotnost:** mobilní aplikace může umožnit pacientovi evidovat ostatní léky podle API oprávnění; léky na hypertenzi spravuje lékař. Hmotnost je součástí lékařského přehledu a upravuje ji lékař; pacient ji v mobilní aplikaci neupravuje.
 
 GUI-31 (pohybová aktivita) zůstává samostatným návrhem k odsouhlasení; revize vyučujícího nemění jeho ilustrační charakter.
 
@@ -43,7 +43,7 @@ GUI-31 (pohybová aktivita) zůstává samostatným návrhem k odsouhlasení; re
 - **Chybějící měření:** klinický alert lékaři nastává po 14 dnech bez měření. Tři připomínky po zmeškaném individuálním termínu jsou samostatná týmová připomínková logika; jejich rozestupy nejsou určeny. Lékařský zápis stanoví běžně měření alespoň jednou týdně a individuální režim, nikoliv minimum dvou dnů týdně.
 - **Kritická hodnota:** při tlaku ≥ 180/110 aplikace zobrazí pokyn, aby pacient ihned volal 155; současně je informován lékař urgentním alertem.
 - **Poznámky a výstup:** pacient může přidat poznámku k měření (jak se cítí, stres, užité léky a okolnosti). Lékařský týdenní výstup obsahuje denní měření s časy a poznámkami, energetické nápoje, sůl a orientační statistiku.
-- **Historie a přehled:** umožní porovnávat jednotlivé týdny. Přehled pacienta zahrnuje hmotnost a léky v souladu s oprávněními popsanými v klinickém zadání.
+- **Historie a přehled:** pacient může zobrazit historii a týdenní souhrny. Lékařský portálový přehled zahrnuje hmotnost (zapisuje/upravuje lékař) a léky; léky na hypertenzi zapisuje lékař, ostatní léky pacient. Mobilní aplikace nesmí pacientovi nabídnout úpravu hmotnosti ani léků na hypertenzi.
 
 Klinické hodnoty a pokyny se přebírají z konfigurace/API a schváleného textu; GUI je samo nedefinuje.
 
