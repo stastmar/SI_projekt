@@ -64,6 +64,6 @@ Pro WEB API se plánují jednotkové testy validace a autorizace, integrační t
 
 ## 8. Sjednocení s portálem a integrátorem (v2)
 
-Portál bude navržen jako **React + TypeScript SPA**. Interní alerty budou podle návrhu Sabi dostupné pouze oprávněnému lékaři, zatímco pacient uvidí výzvu ke kontaktu s lékařem. API a databáze budou podporovat eskalaci urgentního alertu na zástupce lékaře po nastaveném intervalu (výchozí návrh 120 minut v ordinační době, mimo ordinační dobu ihned). Každá oprava měření se audituje a zařadí k nové synchronizaci s NIS.
+Portál bude navržen jako **React + TypeScript SPA**. Interní alerty budou podle návrhu Sabi dostupné pouze oprávněnému lékaři, zatímco pacient uvidí výzvu ke kontaktu s lékařem. Urgentní alert při jednotlivém tlaku ≥ 180/110 mmHg se odešle přiřazenému lékaři; pacient současně dostane pokyn volat 155. Eskalace na zástupce lékaře se podle konzultace z 26. 11. 2026 nepoužívá. Běžné tlakové alerty vycházejí z týdenního průměru a alert při chybějících měřeních po 14 dnech. Každá oprava měření se audituje a zařadí k nové synchronizaci s NIS.
 
 Přímý přístup integrátoru k databázi bude omezen na nutné tabulky a synchronizační frontu; integrátor bude předávat měření prostřednictvím HL7 FHIR přes HTTPS. Jde o návrhovou dokumentaci, nikoliv existující nasazený systém.
