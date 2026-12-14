@@ -10,7 +10,7 @@
 | Databáze | PostgreSQL | Relační vazby, transakce, integritní omezení, auditní data a podpora časových údajů. |
 | Databázová vrstva | Entity Framework Core | Mapování entit, migrace schématu a transakční práce s databází. |
 | Dokumentace API | OpenAPI (Swagger) | Jednotný kontrakt pro mobilní aplikaci, webový portál a backend. |
-| Autentizace | OAuth 2.0 / OpenID Connect prostřednictvím identity provideru; MFA (TOTP) | Centralizovaná správa identit, tokenů a druhého faktoru; přesné řešení nutno schválit. |
+| Autentizace | Vlastní registrace a přihlášení; MFA podle společné bezpečnostní specifikace | Odpovídá týmovému rozhodnutí; OIDC není požadováno. Konkrétní implementace MFA a správy tokenů musí být jednotná pro mobilní aplikaci a portál. |
 | Webový portál | React + TypeScript (SPA; návrh Sabi) | Portál volá zabezpečené REST API, nepřistupuje přímo do DB. |
 | Mobilní aplikace | .NET MAUI (C#) – návrh Maky | Jedna aplikace pro Android i iOS, stejný jazyk a ekosystém (.NET) jako backend v ASP.NET Core, lokální fronta pro offline režim. |
 | Integrátor NIS | Samostatná serverová služba, HL7 FHIR přes HTTPS | Čte potřebná data přímo z DB s omezeným účtem a předává je NIS; konkrétní FHIR zdroje odsouhlasit s rolí 4. |
@@ -64,6 +64,6 @@ Pro WEB API se plánují jednotkové testy validace a autorizace, integrační t
 
 ## 8. Sjednocení s portálem a integrátorem (v2)
 
-Portál bude navržen jako **React + TypeScript SPA**. Interní alerty budou podle návrhu Sabi dostupné pouze oprávněnému lékaři, zatímco pacient uvidí výzvu ke kontaktu s lékařem. API a databáze budou podporovat eskalaci urgentního alertu na zástupce lékaře po nastaveném intervalu (výchozí návrh 120 minut v ordinační době, mimo ordinační dobu ihned). Každá oprava měření se audituje a zařadí k nové synchronizaci s NIS.
+Portál bude navržen jako **React + TypeScript SPA**. Interní alerty budou podle návrhu Sabi dostupné pouze oprávněnému lékaři, zatímco pacient uvidí výzvu ke kontaktu s lékařem. Urgentní alert při jednotlivém tlaku ≥ 180/110 mmHg se odešle přiřazenému lékaři; pacient současně dostane pokyn volat 155. Eskalace na zástupce lékaře se podle konzultace z 26. 11. 2026 nepoužívá. Běžné tlakové alerty vycházejí z týdenního průměru a alert při chybějících měřeních po 14 dnech. Každá oprava měření se audituje a zařadí k nové synchronizaci s NIS.
 
 Přímý přístup integrátoru k databázi bude omezen na nutné tabulky a synchronizační frontu; integrátor bude předávat měření prostřednictvím HL7 FHIR přes HTTPS. Jde o návrhovou dokumentaci, nikoliv existující nasazený systém.

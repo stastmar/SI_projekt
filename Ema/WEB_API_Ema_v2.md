@@ -23,8 +23,13 @@
 | GET `/pacienti/{id}/export?format=pdf|csv` | Export dat | Pacient / přiřazený lékař; audit |
 | GET `/pacienti/{id}` | Detail pacienta | Pacient / přiřazený lékař |
 | GET `/lekari/{id}/pacienti?razeni=riziko` | Seznam přiřazených pacientů | Daný lékař |
+| GET, PUT `/pacienti/{id}/rezim-mereni` | Čtení individuálního režimu a data kontroly; změna lékař |
+| GET `/pacienti/{id}/leky` | Přehled léků; pacient / přiřazený lékař |
+| POST, PATCH `/pacienti/{id}/leky` | Zápis a úprava léků; léky na hypertenzi lékař, ostatní léky pacient |
+| GET `/pacienti/{id}/hmotnost` | Historie hmotnosti; pacient / přiřazený lékař |
+| POST `/pacienti/{id}/hmotnost` | Zápis hmotnosti podle posledního vážení; přiřazený lékař |
 | GET, PUT `/pacienti/{id}/limity` | Zobrazení a nastavení limitů | Čtení pacient/lékař, změna lékař |
-| GET `/pacienti/{id}/alerty` | Seznam interních alertů | Pouze přiřazený lékař; pacient vidí jen obecnou výzvu ke kontaktu s lékařem (návrh) |
+| GET `/pacienti/{id}/alerty` | Seznam interních alertů | Pouze přiřazený lékař; pacient interní alert nevidí. Při kritické hodnotě mobil samostatně zobrazí pokyn ihned volat 155. |
 | PATCH `/alerty/{id}` | Změna stavu alertu | Přiřazený lékař |
 | GET `/pacienti/{id}/doporuceni` | Seznam doporučení | Pacient / přiřazený lékař |
 | POST `/pacienti/{id}/doporuceni` | Nové doporučení | Přiřazený lékař |
@@ -47,7 +52,10 @@
   "pulse": 72,
   "source": "manual",
   "deviceId": "DEVICE-001",
-  "irregularRhythm": false
+  "irregularRhythm": false,
+  "sessionId": "f83e9b60-01cb-4d4a-9b7a-b3c4c58a1c5e",
+  "readingOrder": 1,
+  "note": "Pacientský komentář k měření"
 }
 ```
 
@@ -56,14 +64,16 @@
 ## Zpracování a konzistence
 1. Ověřit token a právo zapisovat pro daného pacienta.
 2. Zvalidovat formát, čas, UUID a měřené hodnoty; `measuredAt` ukládat jako čas s časovou zónou.
-3. V transakci zkontrolovat unikátní `measurementId`, uložit měření a případně vytvořit alert podle schválených individuálních limitů.
+3. V transakci zkontrolovat unikátní `measurementId`, uložit měření a případně vytvořit alert podle schválených individuálních limitů. Běžný alert tlaku se vyhodnocuje z týdenního průměru ranních a večerních měření; třídenní průměr lze použít jako komunikační výstup. Jednotlivé měření ≥ 180/110 mmHg vytvoří urgentní alert lékaři a mobilní aplikace zobrazí pacientovi pokyn ihned volat 155.
 4. Vytvořit nebo aktualizovat záznam `NisSynchronizace` pro pozdější přenos integrátorem; API samo FHIR neposílá.
 5. Vrátit stav aplikaci. Při výpadku sítě klient opakuje požadavek se stejným ID.
 6. Oprava lékařem: změna měření, zápis `HistorieZmen` a označení pro opakovanou synchronizaci proběhnou v jedné transakci.
 
-## Urgentní alerty a eskalace (doplnění v2)
+## Alerty podle konzultace s lékařem 26. 11. 2026
 
-Interní stavy alertu: `Vytvořen`, `Odeslán lékaři`, `Zobrazen`, `Řeší se`, `Vyřešen`, `Eskalován`, `Zrušen`. Při urgentním alertu, který lékař nepřevezme, systém v ordinační době po 2 hodinách předá alert jeho zástupci (`Lekar.zastupce_lekar_id`); mimo ordinační dobu ihned. Interval se spravuje v `NastaveniSystemu` administrátorem. API musí evidovat čas vyřešení, poznámku a audit změny stavu. Převzetí = lékař klikne „Převzít“ (stav `Řeší se`); ordinační dobu má každý lékař v `Lekar.ordinacni_doba` (odsouhlaseno 12. 11.).
+Běžný alert tlaku vzniká pouze z týdenního průměru ranních a večerních měření. Třídenní průměr je přijatelný jako výstup pro komunikaci s lékařem, nikoliv jako náhrada týdenního alertu. Při jednotlivém tlaku ≥ 180/110 mmHg se pacientovi zobrazí pokyn ihned volat 155 (i bez příznaků) a současně se odešle urgentní alert lékaři. Alert při chybějících měřeních vzniká po 14 dnech bez měření; opakovaný nepravidelný rytmus upozorní lékaře.
+
+Eskalace urgentního alertu na zástupce lékaře se ruší. Plánovaná úloha navíc odešle tři pacientské připomínky po zmeškání individuálně naplánovaného měření; jejich přesné časové rozestupy nejsou stanoveny a nejde o klinický alert. Klinický alert lékaři po 14 dnech bez měření zůstává samostatný. Stavy alertu: `Vytvořen`, `Odeslán lékaři`, `Zobrazen`, `Řeší se`, `Vyřešen`, `Zrušen`. API eviduje čas vyřešení, poznámku a audit změny stavu. Převzetí = lékař klikne „Převzít“ (stav `Řeší se`).
 
 Pacientovi se podle návrhu Sabi **nezobrazují interní alerty**, pouze výzva ke kontaktu s lékařem. Odsouhlaseno týmem 12. 11. – sedí s portálem, aplikací i maticí oprávnění.
 
@@ -78,5 +88,5 @@ HTTPS/TLS, krátce platné přístupové tokeny, bezpečně uložené obnovovac�
 - `MereniTlaku.id` odpovídá `measurementId` z JSON Maky. Pro aktivitu a životosprávu **doporučujeme přidat klientské UUID**, aby i jejich offline opakované odeslání bylo idempotentní; ER v2 tato pole obsahuje.
 - Sabi v Excelu navrhuje navíc `urgentni_sys`, `urgentni_dia`, `dny_bez_mereni` v `LimitAlertu` a `vyreseno`, `poznamka` v `Alert`; **ER v2 je doplňuje jako návrh k odsouhlasení**.
 - **Rozhodnuto týmem 12. 11.** (podrobně v ER_databaze_Ema_v2.md, Rozhodnutí týmu): pravidla alertů a převzetí, mazání a opravy, rozsah auditu (vč. grafů), doporučení v aplikaci (offline + `precteno_at`), identifikace tlakoměru přes `deviceId`, FHIR mapování a opakování synchronizace dle role 4, ukončení vazby pacient–lékař místo mazání.
-- Otevřené: přenos životosprávy do NIS (FP-I09) a doba uchování dat (NFP-16) – ověřit na konzultaci.
+- Otevřené: doplnění API/ER pro poznámku a dvojici měření v seanci, individuální režim a datum kontroly, limity tepu, léky a hmotnost; dále přenos životosprávy do NIS (FP-I09) a doba uchování dat (NFP-16).
 - Endpointy jsou návrh kontraktu, nikoliv implementované funkční služby.
