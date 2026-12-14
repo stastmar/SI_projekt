@@ -48,7 +48,7 @@ Pouze syntetická data (NFP-14). Jde o kontrolu návrhu, nikoli provedené funk�
 | Dvě měření v seanci | Zachová se pořadí a vazba dvojice; výpočet průměru respektuje schválené pravidlo vyřazení. |
 | Poznámka k měření | Poznámka se bezpečně uloží a zobrazí, pokud bude doplněna do API/ER a společného JSON kontraktu. |
 | Autentizace | Mobilní klient používá pouze týmově zvolenou variantu OIDC nebo vlastní autentizace; tokeny a MFA odpovídají stejné specifikaci. |
-| Léky a hmotnost | Testovat až po rozhodnutí o rozsahu, datovém modelu, API a oprávněních. |
+| Léky a hmotnost | Ověřit, že pacient může zapisovat pouze ostatní léky, léky na hypertenzi zapisuje lékař a hmotnost upravuje pouze lékař; pacientská aplikace nepovolí neoprávněnou změnu. |
 
 Jde o návrh testů, nikoli o provedené testování. Otevřené body a jejich vlastníci jsou uvedeni v [dopadu revize vyučujícího](06-revize-vyucujiciho-2026-12-07.md).
 
