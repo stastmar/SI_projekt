@@ -10,7 +10,7 @@
 | Databáze | PostgreSQL | Relační vazby, transakce, integritní omezení, auditní data a podpora časových údajů. |
 | Databázová vrstva | Entity Framework Core | Mapování entit, migrace schématu a transakční práce s databází. |
 | Dokumentace API | OpenAPI (Swagger) | Jednotný kontrakt pro mobilní aplikaci, webový portál a backend. |
-| Autentizace | OAuth 2.0 / OpenID Connect prostřednictvím identity provideru; MFA (TOTP) | Centralizovaná správa identit, tokenů a druhého faktoru; přesné řešení nutno schválit. |
+| Autentizace | Vlastní registrace a přihlášení; MFA podle společné bezpečnostní specifikace | Odpovídá týmovému rozhodnutí; OIDC není požadováno. Konkrétní implementace MFA a správy tokenů musí být jednotná pro mobilní aplikaci a portál. |
 | Webový portál | React + TypeScript (SPA; návrh Sabi) | Portál volá zabezpečené REST API, nepřistupuje přímo do DB. |
 | Mobilní aplikace | .NET MAUI (C#) – návrh Maky | Jedna aplikace pro Android i iOS, stejný jazyk a ekosystém (.NET) jako backend v ASP.NET Core, lokální fronta pro offline režim. |
 | Integrátor NIS | Samostatná serverová služba, HL7 FHIR přes HTTPS | Čte potřebná data přímo z DB s omezeným účtem a předává je NIS; konkrétní FHIR zdroje odsouhlasit s rolí 4. |
