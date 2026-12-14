@@ -35,14 +35,15 @@ GUI-10 musí fungovat offline podle FP-A14/BP-13, s pokyny lékaře a informací
 
 GUI-31 (pohybová aktivita) zůstává samostatným návrhem k odsouhlasení; revize vyučujícího nemění jeho ilustrační charakter.
 
-## Aktualizace GUI podle týmového dotazníku
+## GUI podle lékařské konzultace
 
-- **Měření:** průvodce vždy vyžádá dvě měření za sebou a uloží obě; při neúplné dvojici vyzve k doplnění další hodnoty. Obě hodnoty budou viditelné v detailu seance.
-- **Kalendář a připomínky:** lékař stanoví četnost/režim; pacient vybírá konkrétní dny v kalendáři. Při naplánování kontroly se automaticky připraví měření týden před ní. Upozornění na zmeškaný termín vychází z individuálního termínu a tolerance v řádu hodin.
-- **Upozornění:** při vysokém výsledku aplikace zobrazí upozornění a doporučení kontaktovat lékaře; zohlední se také opakování vysokého výsledku a výrazný rozdíl mezi měřeními během dne. Týdenní přehled lze připravit/exportovat pro lékaře. Text a klinické prahy musí být schválené.
-- **Poznámka:** obrazovka měření umožní připojit poznámku, která se zobrazí v historii a lékařském přehledu.
-- **Léky a hmotnost:** doplnit evidenci léků pro lékaře a záznam hmotnosti upravitelný pacientem; obrazovky se navrhnou až po potvrzení datových polí a oprávnění.
-- **Účet:** vlastní registrace a přihlášení. Aplikace musí počítat s pozdějším propojením účtu s NIS; průběh propojení zatím není specifikován.
+- **Průvodce měřením:** krok za krokem vysvětlí přípravu, nasazení tlakoměru a provedení měření. Před měřením zobrazí pokyn k pěti minutám klidu vsedě s opřenými zády a upozornění, že půl hodiny před měřením nemá pacient vykonávat fyzickou námahu. Součástí je časomíra na 5 minut.
+- **Dvojice měření:** měření probíhá ráno a večer před užitím léků. Aplikace provede dvě měření po sobě s odstupem 1–2 minut a uloží obě hodnoty.
+- **Kalendář a připomínky:** zobrazuje pokyn lékaře, četnost měření a datum kontroly. Režim nastavuje lékař individuálně; nejméně 7 dní před kontrolou se plánuje měření ráno a večer. Kalendář ukazuje týdenní a měsíční přehled splněných měření.
+- **Chybějící měření:** klinický alert lékaři nastává po 14 dnech bez měření. Tři připomínky ani minimum dvou měřicích dnů týdně nejsou v zápisu lékaře stanoveny.
+- **Kritická hodnota:** při tlaku ≥ 180/110 aplikace zobrazí pokyn, aby pacient ihned volal 155; současně je informován lékař urgentním alertem.
+- **Poznámky a výstup:** pacient může přidat poznámku k měření (jak se cítí, stres, užité léky a okolnosti). Lékařský týdenní výstup obsahuje denní měření s časy a poznámkami, energetické nápoje, sůl a orientační statistiku.
+- **Historie a přehled:** umožní porovnávat jednotlivé týdny. Přehled pacienta zahrnuje hmotnost a léky v souladu s oprávněními popsanými v klinickém zadání.
 
-Konkrétní limity tlaku/tepu, pravidlo týdenního průměru a text urgentních instrukcí nesmí být v GUI natvrdo bez odborného schválení.
-\n\n### Minimální četnost a připomínky\nV kalendáři je jako základní režim nastaveno nejméně dva měřicí dny týdně; lékař může režim změnit podle pacienta. Každá seance obsahuje dvě měření za sebou. Při zmeškání termínu aplikace zobrazí tři upozornění podle plánu dodaného systémem. Konkrétní časování upozornění není v návrhu pevně stanoveno.\n
+Klinické hodnoty a pokyny se přebírají z konfigurace/API a schváleného textu; GUI je samo nedefinuje.
+
