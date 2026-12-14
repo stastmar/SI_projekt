@@ -14,7 +14,7 @@ Pracovní návrh role 3 (Ema), verze 2. Navazuje na návrh Sabi a JSON Maky.
 `id PK`, `uzivatel_id FK`, `jmeno`, `prijmeni`, `datum_narozeni`, `nis_identifikator`.
 
 ### Lekar
-`id PK`, `uzivatel_id FK`, `jmeno`, `prijmeni`, `specializace`, `icp`, `zastupce_lekar_id FK NULL → Lekar.id`, `ordinacni_doba`.
+`id PK`, `uzivatel_id FK`, `jmeno`, `prijmeni`, `specializace`, `icp`, `ordinacni_doba`.
 
 ### PacientLekar
 `id PK`, `pacient_id FK`, `lekar_id FK`, `platne_od`, `platne_do`, `aktivni`.
@@ -59,7 +59,7 @@ Pracovní návrh role 3 (Ema), verze 2. Navazuje na návrh Sabi a JSON Maky.
 `id PK`, `mereni_id FK`, `stav`, `pokusy`, `posledni_pokus_at`, `synchronizovano_at`, `fhir_resource_id`, `chyba`. Stav: **čeká / odesláno / chyba**.
 
 ### NastaveniSystemu
-`klic PK`, `hodnota`, `popis NULL`. Např. `eskalace_alertu_minuty = 120` (měnitelné administrátorem).
+`klic PK`, `hodnota`, `popis NULL`. Slouží pro obecné provozní parametry; parametr eskalace urgentního alertu na zástupce se nepoužívá.
 
 ## Klíčové návrhové zásady
 
@@ -90,4 +90,4 @@ Odsouhlaseno všemi členkami týmu:
 9. **Doba uchování dat (NFP-16):** zatím otevřené – zeptat se na konzultaci 12. 11.; data v NIS se řídí pravidly nemocnice.
 ## Změny v2 a co ještě odsouhlasit
 
-Doplněno podle vzkazů Sabi z 29.–30. 10.: zástupce lékaře, systémová nastavení, urgentní limity, stavový cyklus alertů, informace o vyřešení, UUID offline záznamů a stav synchronizace. Otevřené body týmu jsou rozhodnuté (viz Rozhodnutí týmu). ER diagram v2 s datovými typy (PostgreSQL, všechna id UUID, časy TIMESTAMPTZ) je v ER_databaze_Ema_v2.drawio. Zbývá: rozsah FHIR přenosu (FP-I09) a retence dat (NFP-16) – ověřit na konzultaci. Původní soubor v1 zůstává zachován.
+Původní návrh obsahoval zástupce lékaře a eskalaci urgentních alertů. Tyto prvky se podle konzultace s lékařem 26. 11. 2026 nepoužívají. Klinická pravidla jsou shrnuta v ../spolecny/Klinicka_pravidla_konzultace_2611.md. Datový model byl doplněn o tepové limity, seanci a pořadí měření, poznámku, individuální režim, léky a hmotnost. Otevřené body týmu jsou rozhodnuté (viz Rozhodnutí týmu). ER diagram v2 s datovými typy (PostgreSQL, všechna id UUID, časy TIMESTAMPTZ) je v ER_databaze_Ema_v2.drawio. Zbývá: rozsah FHIR přenosu (FP-I09) a retence dat (NFP-16) – ověřit na konzultaci. Původní soubor v1 zůstává zachován.
