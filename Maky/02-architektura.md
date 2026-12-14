@@ -13,6 +13,9 @@ Aktuálně podporovaný Android/iOS, BLE pro kompatibilní tlakoměr, zabezpeče
 | Životospráva | klientské UUID, typ (káva / energetický nápoj / slané jídlo), množství, jednotka, čas, poznámka, syncStatus |
 | Zařízení | identifikátor z párování, název, stav spojení |
 | Doporučení | ID, text lékaře, čas vytvoření, stav přečtení a čekající potvrzení |
+| Režim měření | Individuální frekvence, dny, ranní/večerní režim, datum kontroly, platnost a verze |
+| Léky | Název, dávkování, typ léku a autor zápisu podle oprávnění |
+| Hmotnost | Hodnota, datum měření a lékař, který údaj zapsal |
 
 Názvy JSON polí aktivity a životosprávy a pravidla aktualizace denního souhrnu musí potvrdit role 3; ER v2 obsahuje klientská UUID. U ručního měření bez zařízení je FK v ER nullable; přesnou reprezentaci deviceId a neznámého příznaku rytmu v API je nutné potvrdit.
 
@@ -36,7 +39,7 @@ Před implementací je nutné sladit datový kontrakt mobilní aplikace s ER/API
 - **Měření:** doplnit rozhodnutí, zda JSON měření obsahuje poznámku pacienta, seanceId, pořadí měření a příznak vyřazení z průměru. Dvojice ranních/večerních měření musí být reprezentovatelná bez ztráty vazby.
 - **Režim a kontrola:** aplikace potřebuje načítat verzovaný režim měření a datum další kontroly, aby připomínky odpovídaly pokynu lékaře. V aktuálním ER/API tato data nemají potvrzené úložiště ani endpoint.
 - **Alerty a offline režim:** pravidla týdenního průměru, urgentního jednotlivého měření a pokynů pro pacienta musí mít jediný zdroj pravdy v API/klinické konfiguraci. Offline cache musí nést verzi a stáří pravidel; při chybějící či zastaralé cache aplikace nesmí prezentovat neověřený limit jako platný.
-- **Léky a hmotnost:** současná lokální entita ani API je nepřenáší. Případné rozšíření vyžaduje návrh dat, oprávnění a endpointů napříč rolemi.
+- **Léky a hmotnost:** návrhové ER/API byly doplněny o přehled léků a hmotnosti. Léky na hypertenzi zapisuje lékař, ostatní léky pacient; hmotnost zapisuje/upravuje lékař. Mobilní klient respektuje tato oprávnění a nesmí pacientovi nabídnout úpravu hmotnosti ani léků na hypertenzi.
 - **Autentizace:** komponentový diagram uvádí OIDC/TOTP, zatímco API/DB vlastní login, heslo a MFA. Tým musí zvolit jednu variantu; mobilní klient nemůže současně implementovat obě jako závazný kontrakt.
 
 Žádná z těchto změn se nepovažuje za implementovanou, dokud ji nepotvrdí odpovědné role a společná dokumentace.
@@ -59,5 +62,5 @@ Klinické výpočty a upozornění:
 
 Postup měření: ráno a večer před léky, dvě měření po sobě s odstupem 1–2 minut, předtím 5 minut klidu vsedě s opřenými zády a bez fyzické námahy půl hodiny před měřením.
 
-Tři připomínky po zmeškaném individuálně naplánovaném měření jsou týmové provozní rozhodnutí; přesné rozestupy nejsou stanoveny. Klinický alert lékaři po 14 dnech bez měření je samostatný. Lékařská konzultace uvádí běžně alespoň jedno měření týdně a individuální režim; minimum dvou dnů týdně v ní stanoveno není. Současné ER/API v2 zatím neobsahují sessionId, pořadí a poznámku měření ani úložiště režimu, léků a hmotnosti; jde o otevřené závislosti role 3. Mobilní aplikace nesmí tyto funkce vydávat za podporované endpointy, dokud nebude kontrakt doplněn. Přesná reprezentace dat a endpointy vyžadují koordinaci s rolí API/DB. Mobilní aplikace nikdy nepřistupuje přímo do DB ani NIS; propojení s NIS je odpovědností integrátora.
+Tři připomínky po zmeškaném individuálně naplánovaném měření jsou týmové provozní rozhodnutí; přesné rozestupy nejsou stanoveny. Klinický alert lékaři po 14 dnech bez měření je samostatný. Lékařská konzultace uvádí běžně alespoň jedno měření týdně a individuální režim; minimum dvou dnů týdně v ní stanoveno není. Návrhové ER/API v2 byly v této větvi doplněny o sessionId, pořadí a poznámku měření, individuální režim a datum kontroly, tepové limity, léky a hmotnost. Jde stále o návrhový kontrakt, nikoliv o ověřenou implementaci endpointů; role 3 musí potvrdit migraci ER diagramu a implementační návaznosti. Mobilní aplikace nesmí tyto funkce vydávat za podporované endpointy, dokud nebude kontrakt doplněn. Přesná reprezentace dat a endpointy vyžadují koordinaci s rolí API/DB. Mobilní aplikace nikdy nepřistupuje přímo do DB ani NIS; propojení s NIS je odpovědností integrátora.
 
