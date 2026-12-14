@@ -59,7 +59,7 @@ Pracovní návrh role 3 (Ema), verze 2. Navazuje na návrh Sabi a JSON Maky.
 `id PK`, `mereni_id FK`, `stav`, `pokusy`, `posledni_pokus_at`, `synchronizovano_at`, `fhir_resource_id`, `chyba`. Stav: **čeká / odesláno / chyba**.
 
 ### NastaveniSystemu
-`klic PK`, `hodnota`, `popis NULL`. Slouží pro obecné provozní parametry; parametr eskalace urgentního alertu na zástupce se nepoužívá.
+`klic PK`, `hodnota`, `popis NULL`. Slouží pro obecné provozní parametry. Tři pacientské připomínky po zmeškání individuálně naplánovaného měření jsou týmové pravidlo; přesné rozestupy zatím nejsou stanoveny. Parametr eskalace urgentního alertu na zástupce se nepoužívá.
 
 ## Klíčové návrhové zásady
 
