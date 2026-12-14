@@ -73,7 +73,7 @@
 
 Běžný alert tlaku vzniká pouze z týdenního průměru ranních a večerních měření. Třídenní průměr je přijatelný jako výstup pro komunikaci s lékařem, nikoliv jako náhrada týdenního alertu. Při jednotlivém tlaku ≥ 180/110 mmHg se pacientovi zobrazí pokyn ihned volat 155 (i bez příznaků) a současně se odešle urgentní alert lékaři. Alert při chybějících měřeních vzniká po 14 dnech bez měření; opakovaný nepravidelný rytmus upozorní lékaře.
 
-Eskalace urgentního alertu na zástupce lékaře se ruší. Stavy alertu: `Vytvořen`, `Odeslán lékaři`, `Zobrazen`, `Řeší se`, `Vyřešen`, `Zrušen`. API eviduje čas vyřešení, poznámku a audit změny stavu. Převzetí = lékař klikne „Převzít“ (stav `Řeší se`).
+Eskalace urgentního alertu na zástupce lékaře se ruší. Plánovaná úloha navíc odešle tři pacientské připomínky po zmeškání individuálně naplánovaného měření; jejich přesné časové rozestupy nejsou stanoveny a nejde o klinický alert. Klinický alert lékaři po 14 dnech bez měření zůstává samostatný. Stavy alertu: `Vytvořen`, `Odeslán lékaři`, `Zobrazen`, `Řeší se`, `Vyřešen`, `Zrušen`. API eviduje čas vyřešení, poznámku a audit změny stavu. Převzetí = lékař klikne „Převzít“ (stav `Řeší se`).
 
 Pacientovi se podle návrhu Sabi **nezobrazují interní alerty**, pouze výzva ke kontaktu s lékařem. Odsouhlaseno týmem 12. 11. – sedí s portálem, aplikací i maticí oprávnění.
 
