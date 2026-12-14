@@ -27,9 +27,9 @@ Tento dokument zachycuje týmová provozní a technická rozhodnutí. Klinická 
 
 ## Otevřené technické návaznosti
 
-- Role 3 musí doplnit datový model a API pro seanci dvou měření, pořadí a poznámku.
-- Role 3 musí zpřístupnit individuální režim měření, datum kontroly a tepové limity.
-- Datový model/API musí pokrýt léky, hmotnost a oprávnění k jejich zápisu.
+- Role 3 musí implementovat a otestovat návrhové ER/API rozšíření pro seanci dvou měření, pořadí a poznámku.
+- Role 3 musí implementovat endpointy pro individuální režim, datum kontroly a tepové limity.
+- Role 3 musí implementovat a otestovat datový model/API pro léky, hmotnost a oprávnění k jejich zápisu.
 - Portál a API musí poskytovat týdenní výstup a historické porovnání podle klinického zápisu.
 - Přesné časové rozestupy tří týmových připomínek nejsou stanoveny; nesmí se zaměnit s 14denním klinickým alertem.
 
