@@ -38,29 +38,25 @@ Tento záznam převádí připomínky z PR #4 do úkolů mobilní části. Nezna
 
 **Poznámka:** jde o technické dopady revize vyučujícího, nikoli o klinické doporučení. Hodnoty a postupy pro pacienta musí potvrdit ošetřující lékař a tým.
 
-## Stav po vyplnění týmového dotazníku
+## Stav po ověření klinických pravidel lékařem
 
-Týmový dotazník uzavřel část dříve otevřených funkčních rozhodnutí:
-- Alerty: týdenní přehled, pacientské upozornění při vysokém výsledku, při opakování vysokého výsledku a výrazném rozdílu během dne; export přehledu pro lékaře.
-- Neaktivita: podle individuálního naplánovaného termínu a tolerance v řádu hodin, nikoli pevně 3/14 dní.
-- Tep: ukládat dolní a horní limit.
-- Režim: lékař určuje četnost/režim, pacient volí konkrétní dny; týden před kontrolou se automaticky naplánuje měření.
-- Seance: vždy dvě měření, obě se ukládají; neúplná dvojice se doplní.
-- Poznámka k měření: ano, ukládá se a je dostupná lékaři.
-- Léky a hmotnost: ano; léky pro lékaře, hmotnost může upravovat pacient.
-- Autentizace: vlastní registrace/přihlášení, bez OIDC.
-- NIS: pacient může začít lokálním účtem a později jej lékař propojí se záznamem v NIS; technický postup propojení není rozhodnut.
+Klinicky závazným podkladem pro roli 1 je zápis [Konzultace_lekar_2611.docx](../spolecny/Konzultace_lekar_2611.docx), konzultace 26. 11. 2026. Tímto zápisem se nahrazují rozporné pracovní předpoklady uvedené výše:
 
-Automatická kontrola zmeškaných termínů poběží pomocí scheduleru.
+- Alert lékaři se vyhodnocuje z průměru několika po sobě jdoucích dnů (ráno a večer); pro komunikaci stačí průměr za 3 dny, běžným výstupem je týdenní průměr.
+- Při tlaku ≥ 180/110 aplikace vyzve pacienta, aby ihned volal 155, a vzniká urgentní alert lékaři. Eskalace na zástupce lékaře je zrušena.
+- Alert lékaři při chybějícím měření nastává po 14 dnech bez měření.
+- Výchozí dolní limity: tlak ≤ 110/70 a tep ≤ 55; horní limit tepu ≥ 100.
+- Lékař stanoví individuální režim. Jinak se měří alespoň jednou týdně; nejméně 7 dní před kontrolou se plánuje měření ráno a večer.
+- Měření probíhá ráno a večer před léky, vždy dvakrát po sobě s odstupem 1–2 minut. Předtím 5 minut klidu vsedě s opřenými zády; půl hodiny před měřením bez fyzické námahy.
+- Průvodce má obsahovat postup měření a časomíru. Poznámka k měření zahrnuje pocity, stres, užité léky a okolnosti.
+- Týdenní výstup obsahuje denní hodnoty s časy a poznámkami, energetické nápoje, sůl a orientační statistiku; historické výstupy umožní porovnání týdnů.
+- Léky na hypertenzi zapisuje lékař, ostatní léky pacient. Hmotnost upravuje lékař podle posledního vážení.
 
-### Zbývající otevřené závislosti
+### Rozlišení klinického podkladu a týmového řešení
 
-1. Lékař/tým musí určit klinické prahy pro vysoký tlak a tep, význam „výrazného rozdílu“ a přesný text pacientského upozornění.
-2. Je třeba definovat výpočet týdenního přehledu a zda/za jakých podmínek se některá z dvojice hodnot vyřazuje. Dotazník určil, že obě hodnoty se ukládají, nikoli algoritmus průměrování.
-3. Je třeba určit přesnou toleranci po plánovaném měření (dotazník uvádí řád hodin).
-4. Ema/API/DB musí doplnit režim, termíny, seance, pořadí měření, poznámku, tepové limity, léky, hmotnost a podporu exportu.
-5. Je třeba specifikovat bezpečné propojení lokálního účtu s identitou v NIS a odpovědnost integrátora.
-6. Před finálním GUI potvrdit přesné pokyny k měření (klid před měřením a čas vůči lékům/aktivitě) s lékařem.
+Tři upozornění po zmeškaném termínu a minimálně dva měřicí dny týdně pocházejí z pozdějšího týmového upřesnění, nikoli z lékařského zápisu. Nejsou proto uváděna jako klinicky ověřené pravidlo. Klinicky potvrzený alert lékaři po 14 dnech bez měření zůstává zachován.
 
-Účastníci rozhodování nebyli v podkladu uvedeni a nejsou zde doplňováni.
-\n\n### Doplnění po upřesnění četnosti a připomínek\n- Základní režim: nejméně dva měřicí dny týdně; lékař může četnost individuálně upravit.\n- Každá měřicí seance obsahuje dvě měření za sebou a obě hodnoty se ukládají.\n- Při nesplnění naplánovaného termínu systém odešle tři upozornění. Přesné časové rozestupy jsou konfigurační parametr.\n
+Vlastní registrace a přihlášení a pozdější propojení účtu s NIS jsou technická rozhodnutí. Mobilní aplikace komunikuje přes WEB API; přímý přístup do DB/NIS ani implementace integrace NIS nejsou součástí role 1.
+
+Účastníci týmového rozhodování nejsou v dostupném podkladu uvedeni a nejsou doplňováni.
+
