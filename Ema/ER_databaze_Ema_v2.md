@@ -40,6 +40,15 @@ Pracovní návrh role 3 (Ema), verze 2. Navazuje na návrh Sabi a JSON Maky.
 ### Doporuceni
 `id PK`, `pacient_id FK`, `lekar_id FK`, `alert_id FK NULL`, `kategorie`, `text`, `vytvoreno_at`, `precteno_at NULL`.
 
+### RezimMereni
+`id PK`, `pacient_id FK`, `nastavil_lekar_id FK`, `frekvence`, `dny_v_tydnu`, `ranni_mereni`, `vecerni_mereni`, `datum_kontroly`, `platne_od`, `platne_do NULL`, `verze`.
+
+### Lek
+`id PK`, `pacient_id FK`, `nazev`, `davkovani`, `typ` (hypertenze / ostatní), `zapsal_uzivatel_id FK`, `vytvoreno_at`, `upraveno_at`.
+
+### Hmotnost
+`id PK`, `pacient_id FK`, `hmotnost_kg`, `zmereno_at`, `zapsal_lekar_id FK`, `poznamka NULL`.
+
 ### HistorieZmen
 `id PK`, `tabulka`, `zaznam_id`, `sloupec`, `stara_hodnota`, `nova_hodnota`, `zmenil_uzivatel_id FK`, `zmeneno_at`, `duvod`.
 
