@@ -28,8 +28,8 @@ GUI-10 musí fungovat offline podle FP-A14/BP-13, s pokyny lékaře a informací
 
 - **Měření a detail historie:** rozhodnout o poli poznámky pacienta a zobrazení seance dvou měření (včetně označení, které měření vstupuje do průměru).
 - **Připomínky:** obrazovka nastavení musí vycházet z lékařem nastaveného režimu a data kontroly; dokud je API neposkytuje, nesmí aplikace zobrazovat smyšlený režim jako předepsaný.
-- **Urgentní jednotlivé měření:** pacientovi zobrazit pouze týmově schválený bezpečnostní pokyn. Rozhodnutí, zda vzniká lékařský alert, zda se používá týdenní průměr a zda se cokoliv eskaluje, musí být jednotné s portálem/API.
-- **Dny bez měření:** v portálu se objevují rozdílné hodnoty 3 a 14 dní; návrh mobilní aplikace má vycházet z jednotného potvrzeného nastavení, nikoli z pevně zakódované hodnoty.
+- **Urgentní jednotlivé měření:** při hodnotě ≥ 180/110 mmHg zobrazit pacientovi pokyn ihned volat 155 a současně vytvořit urgentní interní alert pro lékaře. Eskalace na zástupce se nepoužívá. Běžný tlakový alert se vyhodnocuje z týdenního průměru.
+- **Dny bez měření:** klinický alert lékaři po 14 dnech bez měření; tři pacientské připomínky po zmeškaném individuálním termínu jsou samostatná týmová logika.
 - **Tep:** neuvádět barevné alarmové stavy podle tepu, dokud ER/API nebude obsahovat schválené limity.
 - **Léky a hmotnost:** mobilní aplikace může umožnit pacientovi evidovat ostatní léky podle API oprávnění; léky na hypertenzi spravuje lékař. Hmotnost je součástí lékařského přehledu a upravuje ji lékař; pacient ji v mobilní aplikaci neupravuje.
 
