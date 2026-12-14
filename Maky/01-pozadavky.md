@@ -20,32 +20,29 @@ Viz [diagramy](diagramy/README.md), [architektura](02-architektura.md) a [spole�
 FP-A01 přihlášení; A02 ruční měření; A03–A04 párování a přenos; A05–A06 offline a stav; A07 rychlý záznam; A08–A09 historie, graf a detail; A10 kroky a aktivní minuty; A11 doporučení a upozornění na nové doporučení; A12 průvodce (klid, manžeta, dvě měření); A13 připomínky ráno a večer; A14 kritické upozornění podle změnového znění; A15 příznak rytmu; A16 volitelné motivační prvky (série dnů bez energetického nápoje, týdenní souhrn). NFP-10: sůl a energetický nápoj nejvýše tři klepnutí. Káva je doplnění podle ER v2, nikoli změna společného katalogu.
 
 
-## Klinické a systémové upřesnění po revizi 7. 12. 2026
+## Klinické požadavky ověřené konzultací s lékařem 26. 11. 2026
 
-Revize vyučujícího upozornila na rozpory mezi mobilní aplikací, portálem, API a ER modelem. Pro mobilní část z toho vyplývá:
+Klinická pravidla vycházejí ze zápisu [Konzultace_lekar_2611.docx](../spolecny/Konzultace_lekar_2611.docx) a mají přednost před dřívějšími pracovními odhady:
 
-- **Alerty:** portálová konzultace pracuje s týdenním průměrem tlaku/tepu; jednotlivé měření ≥ 180/110 nemá samo vytvořit lékařský alert a pacient má dostat pokyn k urgentnímu postupu (včetně volání 155 podle schváleného textu). To je nutné sjednotit s API v2 a BP-13; mobilní aplikace nesmí sama vymýšlet klinické limity ani eskalaci.
-- **Bez měření:** sjednotit výchozí interval na 14 dní, nikoli 3 dny, pokud tým potvrdí konzultované znění.
-- **Režim měření:** lékařem nastavený režim (např. ráno/večer, dvě měření po sobě) a datum kontroly mají být zdrojem připomínek v aplikaci. Aktuální ER/API ale jejich uložení a předání zatím nepokrývají.
-- **Poznámka a seance měření:** GUI zobrazuje poznámku pacienta a dvojice měření; datový kontrakt musí umožnit poznámku, identifikaci seance/pořadí a případné vyřazení prvního měření z průměru.
-- **Léky a hmotnost:** nejsou součástí aktuálního mobilního UC ani API/ER. Rozšíření mobilní aplikace se nesmí předpokládat bez týmového rozhodnutí.
-- **Tepové limity:** portálová revize upozorňuje, že limity tepu nejsou v ER/API modelu. Mobilní aplikace proto nemá zobrazovat neodsouhlasené tepové alarmy.
+- Lékařský alert se vyhodnocuje z průměru několika po sobě jdoucích dnů, z ranních a večerních měření; pro komunikaci s lékařem stačí také průměr za 3 dny. Lékař běžně potřebuje týdenní průměr.
+- Při tlaku ≥ 180/110 aplikace vyzve pacienta, aby ihned volal 155; současně vzniká urgentní alert lékaři. Eskalace na zástupce lékaře se nepoužívá.
+- Upozornění lékaři na chybějící měření nastává po 14 dnech bez měření.
+- Výchozí dolní hranice jsou tlak ≤ 110/70 a tep ≤ 55; horní hranice tepu je ≥ 100.
+- Režim měření nastavuje lékař individuálně. Jinak se měří alespoň jednou týdně; nejméně 7 dní před kontrolou se plánuje měření ráno a večer.
+- Každá měřicí seance obsahuje dvě měření po sobě s odstupem 1–2 minut. Před měřením pacient 5 minut klidně sedí s opřenými zády a půl hodiny před měřením nevykonává fyzickou námahu. Měří ráno a večer před užitím léků.
+- Pacient může připojit poznámku k měření (pocity, stres, užité léky a okolnosti/čas měření).
+- Lékařský týdenní výstup obsahuje měření po dnech včetně času a poznámek, přehled energetických nápojů a soli a orientační statistiku. Historie umožňuje porovnávat týdny.
+- Léky na hypertenzi zapisuje lékař, ostatní léky pacient. Hmotnost v přehledu pacienta upravuje lékař podle posledního vážení.
 
-Podrobnosti a odpovědnosti jsou v [dopadu revize vyučujícího na roli 1](06-revize-vyucujiciho-2026-12-07.md). Klinická pravidla zůstávají podmíněná společným potvrzením.
+Tyto klinické údaje nahrazují rozporné dřívější pracovní formulace v tomto dokumentu.
 
-## Aktualizace podle vyplněného týmového dotazníku
+## Rozhraní klinických pravidel a týmového řešení
 
-Následující rozhodnutí nahrazují starší otevřené návrhy v tomto dokumentu; technická a klinická pravidla se musí propsat do společného ER/API a potvrdit odpovědnými rolemi:
+Klinické požadavky jsou uvedeny výše podle konzultace s lékařem. Týmový dotazník může doplňovat technické a organizační řešení, ale nesmí měnit klinicky ověřené hodnoty:
 
-- Lékařský přehled bude založen na týdenním přehledu měření. Pacient dostane upozornění a doporučení kontaktovat lékaře při vysokém výsledku. Zohlední se také opakovaně vysoký výsledek při dalším měření a výrazný rozdíl mezi měřeními v jednom dni. Přehled bude možné exportovat pro lékaře.
-- Konkrétní hranice „vysoké hodnoty“ a „výrazného rozdílu“ nejsou tímto dotazníkem určeny; stanoví je lékař/tým. Mobilní aplikace nesmí tyto klinické hranice svévolně definovat.
-- Upozornění na chybějící měření se řídí individuálně naplánovaným termínem. Má vzniknout po uplynutí nastavené tolerance v řádu hodin, nikoli po pevném počtu 3/14 dní.
-- Lékař nastavuje režim a četnost měření. Pacient si v kalendáři volí konkrétní dny v rámci tohoto režimu. Při naplánované kontrole se automaticky naplánuje měření týden před kontrolou.
-- Při každém plánovaném měření pacient provede dvě měření za sebou; obě hodnoty se ukládají. Pokud nejsou k dispozici dvě platná měření, pacient doplní další měření. Způsob výpočtu souhrnné hodnoty musí ještě potvrdit lékař/tým.
-- Pacient může přidat poznámku k měření; poznámka se ukládá a je dostupná lékaři.
-- Aplikace eviduje léky pro potřeby lékaře a hmotnost pacienta, kterou může pacient upravovat. Konkrétní datová pole a oprávnění musí být doplněna do ER/API.
-- Použije se vlastní registrace a přihlášení, nikoli OIDC. Pacient může začít s lokálním účtem v aplikaci; později jej lékař propojí se záznamem pacienta v NIS. Technický způsob propojení zůstává otevřený.
-- Kontrola chybějících měření poběží automaticky pomocí plánované úlohy (scheduler).
+- Mobilní aplikace zobrazuje lékařem nastavený režim a připomínky. Před kontrolou musí podporovat plán sedmi dní měření ráno a večer; běžná frekvence je podle individuálního pokynu lékaře, nejméně jednou týdně.
+- Tři připomínky, minimum dvou měřicích dnů týdně a tolerance v řádu hodin nejsou potvrzeny zápisem lékaře. Nepopisovat je jako klinické požadavky ani jimi nenahrazovat alert po 14 dnech bez měření.
+- Aplikace uchovává obě hodnoty z dvojice měření a jejich pořadí; klinický výpočet průměru musí respektovat pravidla společného API a odborné specifikace.
+- Vlastní registrace/přihlášení a pozdější propojení pacienta s NIS jsou technické rozhodnutí týmu. Mobilní aplikace komunikuje přes WEB API; vlastní integraci NIS zajišťuje integrátor.
+- Klinické limity, výpočet průměrů a urgentní text se nesmějí svévolně měnit v mobilním klientovi.
 
-Tyto body jsou týmovým funkčním zadáním, nikoli klinickým schválením konkrétních limitů či pokynů.
-\n\n### Upřesnění minimální četnosti a připomínek\nZákladní režim počítá nejméně se dvěma měřicími dny týdně. Lékař může četnost upravit podle konkrétního pacienta. V jednom měřicím dni se v rámci každé plánované seance pořizují dvě měření za sebou. Při nesplnění naplánovaného měření systém odešle tři upozornění; jejich přesné časové rozestupy určí konfigurace systému. Nejde o pevné pravidlo 3/14 dní bez měření.\n
