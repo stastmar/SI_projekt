@@ -29,7 +29,7 @@
 | GET `/pacienti/{id}/hmotnost` | Historie hmotnosti; pacient / přiřazený lékař |
 | POST `/pacienti/{id}/hmotnost` | Zápis hmotnosti podle posledního vážení; přiřazený lékař |
 | GET, PUT `/pacienti/{id}/limity` | Zobrazení a nastavení limitů | Čtení pacient/lékař, změna lékař |
-| GET `/pacienti/{id}/alerty` | Seznam interních alertů | Pouze přiřazený lékař; pacient vidí jen obecnou výzvu ke kontaktu s lékařem (návrh) |
+| GET `/pacienti/{id}/alerty` | Seznam interních alertů | Pouze přiřazený lékař; pacient interní alert nevidí. Při kritické hodnotě mobil samostatně zobrazí pokyn ihned volat 155. |
 | PATCH `/alerty/{id}` | Změna stavu alertu | Přiřazený lékař |
 | GET `/pacienti/{id}/doporuceni` | Seznam doporučení | Pacient / přiřazený lékař |
 | POST `/pacienti/{id}/doporuceni` | Nové doporučení | Přiřazený lékař |
