@@ -12,7 +12,7 @@ Pacient se přihlašuje s MFA, pořizuje měření, prohlíží historii, eviduj
 - Historie: pacient vybere období a detail či graf; vidí stav synchronizace a individuální limity. Smazat může pouze neodeslaný lokální záznam; serverové opravy provádí lékař s historií změn.
 - Doporučení: pacient čte text lékaře i offline; první zobrazení se potvrdí API po dostupnosti sítě.
 
-Aplikace sama nediagnostikuje ani nevytváří léčebná doporučení. Interní alerty patří lékaři; pacient vidí obecnou výzvu ke kontaktu. Klinická pravidla čekající na konzultaci nejsou uzavřena.
+Aplikace sama nediagnostikuje ani nevytváří léčebná doporučení. Interní alerty jsou určeny lékaři a pacient je nevidí; při kritickém tlaku ≥ 180/110 však mobilní aplikace zobrazí samostatný urgentní pokyn ihned volat 155, i bez příznaků a bez připojení k internetu. Klinická pravidla jsou shrnuta v [klinickém podkladu](../spolecny/Klinicka_pravidla_konzultace_2611.md).
 
 Viz [diagramy](diagramy/README.md), [architektura](02-architektura.md) a [společná bezpečnostní kapitola](../spolecny/06_Bezpecnost_GDPR.docx).
 
@@ -24,8 +24,8 @@ FP-A01 přihlášení; A02 ruční měření; A03–A04 párování a přenos; A
 
 Klinická pravidla vycházejí ze zápisu [Konzultace_lekar_2611.docx](../spolecny/Konzultace_lekar_2611.docx) a mají přednost před dřívějšími pracovními odhady:
 
-- Lékařský alert se vyhodnocuje z průměru několika po sobě jdoucích dnů, z ranních a večerních měření; pro komunikaci s lékařem stačí také průměr za 3 dny. Lékař běžně potřebuje týdenní průměr.
-- Při tlaku ≥ 180/110 aplikace vyzve pacienta, aby ihned volal 155; současně vzniká urgentní alert lékaři. Eskalace na zástupce lékaře se nepoužívá.
+- Běžný lékařský alert se vyhodnocuje z týdenního průměru ranních a večerních měření. Lékař uvedl, že pro komunikaci s ním postačí také průměr za 3 dny; třídenní průměr však nenahrazuje pravidlo alertu z týdenního průměru.
+- Při jednotlivém tlaku ≥ 180/110 aplikace vyzve pacienta, aby ihned volal 155, i bez příznaků; současně vzniká urgentní alert lékaři. Ruší se pouze eskalace alertu na zástupce lékaře.
 - Upozornění lékaři na chybějící měření nastává po 14 dnech bez měření.
 - Výchozí dolní hranice jsou tlak ≤ 110/70 a tep ≤ 55; horní hranice tepu je ≥ 100.
 - Režim měření nastavuje lékař individuálně. Jinak se měří alespoň jednou týdně; nejméně 7 dní před kontrolou se plánuje měření ráno a večer.
@@ -41,7 +41,7 @@ Tyto klinické údaje nahrazují rozporné dřívější pracovní formulace v t
 Klinické požadavky jsou uvedeny výše podle konzultace s lékařem. Týmový dotazník může doplňovat technické a organizační řešení, ale nesmí měnit klinicky ověřené hodnoty:
 
 - Mobilní aplikace zobrazuje lékařem nastavený režim a připomínky. Před kontrolou musí podporovat plán sedmi dní měření ráno a večer; běžná frekvence je podle individuálního pokynu lékaře, nejméně jednou týdně.
-- Tři připomínky, minimum dvou měřicích dnů týdně a tolerance v řádu hodin nejsou potvrzeny zápisem lékaře. Nepopisovat je jako klinické požadavky ani jimi nenahrazovat alert po 14 dnech bez měření.
+- Tři připomínky po zmeškaném individuálně naplánovaném měření jsou týmové provozní rozhodnutí; jejich přesné časové rozestupy nejsou stanoveny. Nejde o klinický alert. Klinický alert lékaři po 14 dnech bez měření zůstává samostatný. Lékařská konzultace uvádí běžně měření alespoň jednou týdně a individuální režim podle lékaře; minimálně dva dny týdně nejsou v klinickém zápisu stanoveny.
 - Aplikace uchovává obě hodnoty z dvojice měření a jejich pořadí; klinický výpočet průměru musí respektovat pravidla společného API a odborné specifikace.
 - Vlastní registrace/přihlášení a pozdější propojení pacienta s NIS jsou technické rozhodnutí týmu. Mobilní aplikace komunikuje přes WEB API; vlastní integraci NIS zajišťuje integrátor.
 - Klinické limity, výpočet průměrů a urgentní text se nesmějí svévolně měnit v mobilním klientovi.
