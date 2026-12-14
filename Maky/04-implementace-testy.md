@@ -52,18 +52,19 @@ Pouze syntetická data (NFP-14). Jde o kontrolu návrhu, nikoli provedené funk�
 
 Jde o návrh testů, nikoli o provedené testování. Otevřené body a jejich vlastníci jsou uvedeni v [dopadu revize vyučujícího](06-revize-vyucujiciho-2026-12-07.md).
 
-## Doplňující scénáře podle týmového dotazníku
+## Testovací scénáře podle lékařské konzultace
 
 | Scénář | Očekávaný výsledek |
 |---|---|
-| Dvojice měření | Plánovaná seance vyžaduje dvě měření; obě se uloží se společným ID seance a pořadím. Neúplná seance vyzve k doplnění. |
-| Poznámka k měření | Poznámka se uloží spolu s měřením a je dostupná v lékařském přehledu. |
-| Individuální plán | Připomínky odpovídají četnosti/režimu lékaře a dnům zvoleným pacientem; kontrola založí plán měření týden před termínem. |
-| Zmeškaný termín | Scheduler vyhodnotí nesplněný plánovaný termín po uplynutí konfigurované tolerance v řádu hodin. |
-| Upozornění na tlak | Pacient dostane schválené upozornění při vysokém výsledku, opakování vysokého výsledku a výrazném rozdílu v rámci dne; týdenní přehled lze exportovat lékaři. |
-| Tepové limity | Dolní a horní limit se načtou z API; aplikace je nezakóduje napevno. |
-| Léky a hmotnost | Oprávnění odpovídají rolím: léky jsou určeny lékaři, hmotnost může upravovat pacient. |
-| Registrace a NIS | Pacient založí účet v aplikaci a později se bezpečně propojí s identitou pacienta v NIS; konkrétní integrační postup je otevřený. |
+| Příprava před měřením | Průvodce zobrazí 30 minut bez fyzické námahy a vyžádá 5 minut klidu vsedě s opřenými zády; časomíra odměří 5 minut. |
+| Dvě měření | Aplikace provede ranní/večerní seanci před léky; druhé měření následuje 1–2 minuty po prvním. Obě hodnoty se uloží se zachovaným pořadím. |
+| Týdenní/3denní průměr | Lékařský přehled vychází z průměru několika po sobě jdoucích dnů; lze připravit průměr za 3 dny i týdenní výstup podle kontraktu. |
+| Kritická hodnota | Při tlaku ≥ 180/110 se zobrazí pokyn ihned volat 155 a vytvoří se urgentní alert lékaři; neeskaluje se na zástupce. |
+| Chybějící měření | Alert lékaři vznikne po 14 dnech bez měření. |
+| Poznámka k měření | Poznámka s pocity, stresem, léky a okolnostmi se uloží a zobrazí v lékařském týdenním výstupu. |
+| Týdenní výstup | Obsahuje denní měření, čas, poznámky, přehled energetických nápojů a soli a orientační statistiku. |
+| Historické srovnání | Lékařský přehled umožní porovnat jednotlivé týdny. |
+| Léky a hmotnost | Léky na hypertenzi zapisuje lékař, ostatní pacient; hmotnost upravuje lékař podle posledního vážení. |
 
-Testovací scénáře jsou návrhem. Výpočet týdenního průměru, klinické prahy, tolerance upozornění a algoritmus případného vyřazení měření musí být specifikovány před implementačním testováním.
-\n\n| Minimální četnost | Základní režim nabízí nejméně dva měřicí dny týdně; lékař může četnost individuálně změnit. |\n| Tři upozornění | Při nesplnění naplánovaného termínu systém zajistí tři upozornění podle konfigurovaného časování. |\n
+Jde o návrh testů, nikoli o provedené testování. Přesná implementace výpočtu průměrů, přenos dat a oprávnění musí odpovídat společnému API/ER kontraktu. Tři připomínky a minimum dvou měřicích dnů týdně nejsou klinicky potvrzeny a nejsou součástí výše uvedených akceptačních kritérií.
+
