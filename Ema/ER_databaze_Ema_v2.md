@@ -23,7 +23,7 @@ Pracovní návrh role 3 (Ema), verze 2. Navazuje na návrh Sabi a JSON Maky.
 `id PK`, `pacient_id FK`, `typ`, `vyrobce`, `model`, `identifikator`.
 
 ### MereniTlaku
-`id PK / measurementId`, `pacient_id FK`, `zarizeni_id FK NULL`, `measured_at`, `systolic`, `diastolic`, `pulse`, `source`, `nepravidelny_rytmus`, `opraveno`, `verze`.
+`id PK / measurementId`, `pacient_id FK`, `zarizeni_id FK NULL`, `seance_id UUID`, `poradi_v_seanci SMALLINT`, `measured_at`, `systolic`, `diastolic`, `pulse`, `source`, `nepravidelny_rytmus`, `poznamka NULL`, `opraveno`, `verze`.
 
 ### Aktivita
 `id PK`, `pacient_id FK`, `datum`, `kroky`, `aktivni_minuty`, `zdroj`, `klientske_uuid UUID UNIQUE`.
@@ -32,10 +32,10 @@ Pracovní návrh role 3 (Ema), verze 2. Navazuje na návrh Sabi a JSON Maky.
 `id PK`, `pacient_id FK`, `typ` (energetický nápoj / káva / slané jídlo), `mnozstvi` (počet kusů; u soli 1–3 = málo / středně / hodně), `jednotka`, `cas_zaznamu`, `poznamka`, `klientske_uuid UUID UNIQUE`.
 
 ### LimitAlertu
-`id PK`, `pacient_id FK`, `cil_sys`, `cil_dia`, `horni_sys`, `horni_dia`, `dolni_sys`, `dolni_dia`, `max_energeticke_napoje_tyden`, `platne_od`, `nastavil_lekar_id FK`, `urgentni_sys`, `urgentni_dia`, `dny_bez_mereni`.
+`id PK`, `pacient_id FK`, `cil_sys`, `cil_dia`, `horni_sys`, `horni_dia`, `dolni_sys`, `dolni_dia`, `dolni_tep`, `horni_tep`, `max_energeticke_napoje_tyden`, `platne_od`, `nastavil_lekar_id FK`, `urgentni_sys` (výchozí 180), `urgentni_dia` (výchozí 110), `dny_bez_mereni` (14).
 
 ### Alert
-`id PK`, `pacient_id FK`, `mereni_id FK NULL`, `typ`, `zavaznost`, `stav`, `vytvoren_at`, `vyresil_lekar_id FK NULL`, `vyreseno_at NULL`, `poznamka NULL`, `eskalovano_at NULL`, `prideleno_lekar_id FK NULL`. Povolené stavy: **Vytvořen, Odeslán lékaři, Zobrazen, Řeší se, Vyřešen, Eskalován, Zrušen**.
+`id PK`, `pacient_id FK`, `mereni_id FK NULL`, `typ`, `zavaznost`, `stav`, `vytvoren_at`, `vyresil_lekar_id FK NULL`, `vyreseno_at NULL`, `poznamka NULL`. Povolené stavy: **Vytvořen, Odeslán lékaři, Zobrazen, Řeší se, Vyřešen, Zrušen**.
 
 ### Doporuceni
 `id PK`, `pacient_id FK`, `lekar_id FK`, `alert_id FK NULL`, `kategorie`, `text`, `vytvoreno_at`, `precteno_at NULL`.
@@ -62,7 +62,7 @@ Pracovní návrh role 3 (Ema), verze 2. Navazuje na návrh Sabi a JSON Maky.
 - Nové i lékařem opravené měření vytvoří či aktualizuje synchronizační úlohu se stavem `čeká` ve stejné databázové transakci.
 - `Pacient.nis_identifikator` je navržen jako identifikátor pro `FHIR Patient.identifier`.
 - Integrátor používá samostatný DB účet: SELECT na `Pacient`, `Zarizeni`, `MereniTlaku` (případně `Aktivita` po schválení) a SELECT/UPDATE na `NisSynchronizace`; nepovoluje se plošný zápis do zdravotních dat.
-- Urgentní alert se v ordinační době eskaluje po 2 hodinách bez převzetí, mimo ordinační dobu ihned. Čas nastavuje administrátor; ordinační dobu má každý lékař v `Lekar.ordinacni_doba`, převzetí = lékař klikne „Převzít“ (stav Řeší se).
+- Běžný tlakový alert vzniká z týdenního průměru ranních a večerních měření. Třídenní průměr lze použít jako komunikační výstup pro lékaře. Jednotlivá hodnota ≥ 180/110 mmHg vytvoří urgentní alert lékaři a pacientovi se zobrazí pokyn volat 155. Alert při chybějících měřeních vzniká po 14 dnech; opakovaný nepravidelný rytmus upozorní lékaře. Eskalace na zástupce lékaře se ruší.
 - `NisSynchronizace` je pracovní návrh pro synchronizaci jednotlivých měření; integrátor má přímý, omezený přístup do databáze.
 - `AuditLog` obsahuje přístupy k citlivým údajům a změny, s omezeným přístupem a retenční politikou.
 
@@ -70,7 +70,7 @@ Pracovní návrh role 3 (Ema), verze 2. Navazuje na návrh Sabi a JSON Maky.
 
 Odsouhlaseno všemi členkami týmu:
 
-1. **Alerty:** typy *nad horním limitem*, *urgentní* (jedno měření ≥ urgentní limit, výchozí 180/110), *pod dolním limitem* a *3 dny bez měření*. Převzetí = lékař klikne „Převzít“ → stav *Řeší se*. Ordinační dobu má každý lékař vlastní (`Lekar.ordinacni_doba`).
+1. **Alerty:** běžný tlakový alert z týdenního průměru; urgentní alert při jednotlivé hodnotě ≥ 180/110; alert po 14 dnech bez měření; upozornění lékaři při opakovaném nepravidelném rytmu. Třídenní průměr lze použít pro komunikaci s lékařem. Převzetí = lékař klikne „Převzít“ → stav *Řeší se*. Eskalace na zástupce se ruší.
 2. **Mazání a opravy:** zdravotní záznamy se nemažou; opravit je smí jen lékař s povinným důvodem a zápisem do `HistorieZmen`. Pacient smí smazat jen dosud neodeslaný záznam v aplikaci.
 3. **Audit:** zapisuje se přihlášení, každé čtení zdravotních dat (detail, graf, export – otevření grafu = 1 záznam), každá změna a každý odmítnutý přístup (403).
 4. **Doporučení:** aplikace je stahuje přes `GET /pacienti/{id}/doporuceni`, uchovává pro offline zobrazení a při prvním zobrazení pacientem nastaví `precteno_at` (`PATCH /doporuceni/{id}`).
