@@ -58,9 +58,9 @@ Jde o návrh testů, nikoli o provedené testování. Otevřené body a jejich v
 |---|---|
 | Příprava před měřením | Průvodce zobrazí 30 minut bez fyzické námahy a vyžádá 5 minut klidu vsedě s opřenými zády; časomíra odměří 5 minut. |
 | Dvě měření | Aplikace provede ranní/večerní seanci před léky; druhé měření následuje 1–2 minuty po prvním. Obě hodnoty se uloží se zachovaným pořadím. |
-| Týdenní/3denní průměr | Lékařský přehled vychází z průměru několika po sobě jdoucích dnů; lze připravit průměr za 3 dny i týdenní výstup podle kontraktu. |
-| Kritická hodnota | Při tlaku ≥ 180/110 se zobrazí pokyn ihned volat 155 a vytvoří se urgentní alert lékaři; neeskaluje se na zástupce. |
-| Chybějící měření | Alert lékaři vznikne po 14 dnech bez měření. |
+| Týdenní/3denní průměr | Běžný lékařský alert se vyhodnotí z týdenního průměru; třídenní průměr lze připravit pro komunikaci s lékařem, nikoli jako náhradu týdenního alertu. |
+| Kritická hodnota | Při jednotlivém tlaku ≥ 180/110 se zobrazí pokyn ihned volat 155 (i bez příznaků) a vytvoří se urgentní alert lékaři; eskalace na zástupce se neprovádí. |
+| Chybějící měření | Klinický alert lékaři vznikne po 14 dnech bez měření; tři týmové připomínky po zmeškaném termínu jsou samostatné a jejich rozestupy nejsou určeny. |
 | Poznámka k měření | Poznámka s pocity, stresem, léky a okolnostmi se uloží a zobrazí v lékařském týdenním výstupu. |
 | Týdenní výstup | Obsahuje denní měření, čas, poznámky, přehled energetických nápojů a soli a orientační statistiku. |
 | Historické srovnání | Lékařský přehled umožní porovnat jednotlivé týdny. |
