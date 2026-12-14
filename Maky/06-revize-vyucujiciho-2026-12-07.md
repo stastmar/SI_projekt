@@ -25,10 +25,10 @@ Tento dokument eviduje dopady revize na pacientskou mobilní aplikaci. Klinická
 
 | Závislost | Potřebné doplnění | Odpovědnost |
 |---|---|---|
-| Dvojice měření | sessionId, pořadí měření, čas a poznámka v JSON/DB; zachovat obě hodnoty. | Role 3 (API/DB), návazně role 1 |
-| Režim a kontrola | Úložiště individuálního režimu, datum kontroly a endpoint pro mobilní čtení. | Role 3, portál |
-| Tepové limity | Pole dolní/horní tepové hranice v ER/API a jejich správa lékařem. | Role 3, portál |
-| Léky a hmotnost | Datový model a oprávnění; léky na hypertenzi zapisuje lékař, ostatní léky pacient; hmotnost upravuje lékař. | Role 3, portál |
+| Dvojice měření | Návrhové ER/API rozšíření o sessionId, pořadí, čas a poznámku je zapracováno; zbývá implementace a test. | Role 3 (API/DB), návazně role 1 |
+| Režim a kontrola | Návrhová tabulka RezimMereni a endpoint pro mobilní čtení jsou doplněny; zbývá implementace a test. | Role 3, portál |
+| Tepové limity | Pole dolní/horní tepové hranice jsou doplněna v návrhu ER/API; zbývá implementace a test správy lékařem. | Role 3, portál |
+| Léky a hmotnost | Návrhové entity a endpointy jsou doplněny; zbývá implementace a ověření oprávnění. | Role 3, portál |
 | Týdenní výstup | Jednotný výpočet týdenního průměru, denní řádky, časy, poznámky, energetické nápoje, sůl, orientační statistika a historie týdnů. | Role 3, portál |
 | Připomínky | API musí vracet individuální plán; tři týmové připomínky oddělit od 14denního klinického alertu. | Role 3, role 1 |
 | Offline pokyn | Verze a stáří klinické konfigurace; při chybějících/zastaralých datech neprezentovat neověřený limit jako platný. | Role 3, role 1 |
