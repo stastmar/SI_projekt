@@ -8,7 +8,7 @@ Aktuálně podporovaný Android/iOS, BLE pro kompatibilní tlakoměr, zabezpeče
 ## Data
 | Lokální entita | Obsah |
 |---|---|
-| Měření | measurementId (UUID), measuredAt (čas s pásmem), systolic, diastolic, pulse, source, deviceId, irregularRhythm, lokální syncStatus |
+| Měření | measurementId (UUID), measuredAt (čas s pásmem), systolic, diastolic, pulse, source, deviceId, irregularRhythm, sessionId, pořadí měření v seanci, poznámka pacienta, lokální syncStatus |
 | Aktivita | klientské UUID, datum, kroky, aktivní minuty, zdroj telefon, syncStatus |
 | Životospráva | klientské UUID, typ (káva / energetický nápoj / slané jídlo), množství, jednotka, čas, poznámka, syncStatus |
 | Zařízení | identifikátor z párování, název, stav spojení |
@@ -52,12 +52,12 @@ Mobilní datový model a kontrakt API musí umožnit:
 - přehled léků a hmotnosti v souladu s oprávněními: léky na hypertenzi zapisuje lékař, ostatní léky pacient; hmotnost upravuje lékař podle posledního vážení.
 
 Klinické výpočty a upozornění:
-- lékařský alert se vyhodnocuje z průměru několika po sobě jdoucích dnů (ráno a večer); pro komunikaci postačí také průměr za 3 dny, běžným výstupem je týdenní průměr;
-- při tlaku ≥ 180/110 se pacientovi zobrazí pokyn ihned volat 155 a vzniká urgentní alert lékaři; bez eskalace na zástupce;
+- běžný lékařský alert se vyhodnocuje z týdenního průměru ranních a večerních měření; pro komunikaci s lékařem postačí také průměr za 3 dny, který ale nenahrazuje týdenní alert;
+- při jednotlivém tlaku ≥ 180/110 se pacientovi zobrazí pokyn ihned volat 155 a vzniká urgentní alert lékaři; ruší se pouze eskalace na zástupce;
 - alert lékaři při neaktivitě nastává po 14 dnech bez měření;
 - výchozí dolní hranice: tlak ≤ 110/70 a tep ≤ 55; horní hranice tepu ≥ 100.
 
 Postup měření: ráno a večer před léky, dvě měření po sobě s odstupem 1–2 minut, předtím 5 minut klidu vsedě s opřenými zády a bez fyzické námahy půl hodiny před měřením.
 
-Týmové návrhy „nejméně dva měřicí dny týdně“ a „tři připomínky po zmeškaném termínu“ nejsou v lékařské konzultaci potvrzeny. Nesmí být prezentovány jako klinické pravidlo ani nahrazovat 14denní alert. Přesná reprezentace dat a endpointy vyžadují koordinaci s rolí API/DB. Mobilní aplikace nikdy nepřistupuje přímo do DB ani NIS; propojení s NIS je odpovědností integrátora.
+Tři připomínky po zmeškaném individuálně naplánovaném měření jsou týmové provozní rozhodnutí; přesné rozestupy nejsou stanoveny. Klinický alert lékaři po 14 dnech bez měření je samostatný. Lékařská konzultace uvádí běžně alespoň jedno měření týdně a individuální režim; minimum dvou dnů týdně v ní stanoveno není. Současné ER/API v2 zatím neobsahují sessionId, pořadí a poznámku měření ani úložiště režimu, léků a hmotnosti; jde o otevřené závislosti role 3. Mobilní aplikace nesmí tyto funkce vydávat za podporované endpointy, dokud nebude kontrakt doplněn. Přesná reprezentace dat a endpointy vyžadují koordinaci s rolí API/DB. Mobilní aplikace nikdy nepřistupuje přímo do DB ani NIS; propojení s NIS je odpovědností integrátora.
 
