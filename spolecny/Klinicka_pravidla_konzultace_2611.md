@@ -42,3 +42,10 @@ Tento přehled převádí odpovědi a náměty ze zápisu [Konzultace_lekar_2611
 - Mobilní aplikace komunikuje s WEB API; nepřistupuje přímo do databáze ani do NIS.
 - Integraci NIS zajišťuje role integrátora. Klinická pravidla a datové kontrakty musí být sladěny mezi mobilní aplikací, API/DB a portálem.
 - Zápis z konzultace neprokazuje, že popsané funkce již byly implementovány nebo otestovány.
+
+## Trasování požadavků uvedené v zápisu
+
+Zápis výslovně uvádí dopady na tyto položky společného katalogu:
+- Upravené požadavky: FP-A12 (průvodce měřením s časomírou, Must), FP-A13, FP-A14, FP-P05, FP-S04, FP-S08 a BP-13.
+- Nové požadavky: FP-A17–A20 (poznámky, kalendář, pokyn lékaře, léky), FP-P14–P17 (režim měření, týdenní výstup, srovnání týdnů, přehled pacienta), FP-S09–S11 (14 dní bez měření, nepravidelný rytmus, ukládání a týdenní výstup).
+- FP-P12 – eskalace urgentního alertu na zástupce lékaře – je zrušen a přesunut do mimo rozsah.
