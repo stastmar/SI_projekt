@@ -15,7 +15,7 @@ Přehled | Historie | Životospráva | Od lékaře. Nastavení je dostupné z p�
 | Od lékaře | Individuální limity, doporučení, čas a stav přečtení; offline cache |
 | Nastavení | Párování tlakoměru, oprávnění senzorů, připomínky, odhlášení |
 
-Barvy hodnot vycházejí z individuálních limitů, nikoli pevných hranic; stav je vyjádřen také textem. Aplikace nevytváří diagnózy ani vlastní doporučení. Interní alerty se nezobrazují. Klinický postup při urgentní hodnotě a podrobnosti průvodce budou doplněny po konzultaci.
+Barvy hodnot vycházejí z individuálních limitů, nikoli pevných hranic; stav je vyjádřen také textem. Aplikace nevytváří diagnózy ani vlastní doporučení. Interní alerty se nezobrazují. Při jednotlivém tlaku ≥ 180/110 průvodce zobrazí pokyn ihned volat 155, i bez příznaků; urgentní interní alert se odešle lékaři. Pacientský průvodce obsahuje 5 minut klidu vsedě s opřenými zády a upozornění na 30 minut bez fyzické námahy.
 
 ## GUI-31 – Pohybová aktivita
 [Návrh obrazovky a alternativních stavů](GUI-31-aktivita.md). Číselné hodnoty jsou ilustrační.
@@ -40,7 +40,7 @@ GUI-31 (pohybová aktivita) zůstává samostatným návrhem k odsouhlasení; re
 - **Průvodce měřením:** krok za krokem vysvětlí přípravu, nasazení tlakoměru a provedení měření. Před měřením zobrazí pokyn k pěti minutám klidu vsedě s opřenými zády a upozornění, že půl hodiny před měřením nemá pacient vykonávat fyzickou námahu. Součástí je časomíra na 5 minut.
 - **Dvojice měření:** měření probíhá ráno a večer před užitím léků. Aplikace provede dvě měření po sobě s odstupem 1–2 minut a uloží obě hodnoty.
 - **Kalendář a připomínky:** zobrazuje pokyn lékaře, četnost měření a datum kontroly. Režim nastavuje lékař individuálně; nejméně 7 dní před kontrolou se plánuje měření ráno a večer. Kalendář ukazuje týdenní a měsíční přehled splněných měření.
-- **Chybějící měření:** klinický alert lékaři nastává po 14 dnech bez měření. Tři připomínky ani minimum dvou měřicích dnů týdně nejsou v zápisu lékaře stanoveny.
+- **Chybějící měření:** klinický alert lékaři nastává po 14 dnech bez měření. Tři připomínky po zmeškaném individuálním termínu jsou samostatná týmová připomínková logika; jejich rozestupy nejsou určeny. Lékařský zápis stanoví běžně měření alespoň jednou týdně a individuální režim, nikoliv minimum dvou dnů týdně.
 - **Kritická hodnota:** při tlaku ≥ 180/110 aplikace zobrazí pokyn, aby pacient ihned volal 155; současně je informován lékař urgentním alertem.
 - **Poznámky a výstup:** pacient může přidat poznámku k měření (jak se cítí, stres, užité léky a okolnosti). Lékařský týdenní výstup obsahuje denní měření s časy a poznámkami, energetické nápoje, sůl a orientační statistiku.
 - **Historie a přehled:** umožní porovnávat jednotlivé týdny. Přehled pacienta zahrnuje hmotnost a léky v souladu s oprávněními popsanými v klinickém zadání.
