@@ -24,6 +24,10 @@
 | GET `/pacienti/{id}` | Detail pacienta | Pacient / přiřazený lékař |
 | GET `/lekari/{id}/pacienti?razeni=riziko` | Seznam přiřazených pacientů | Daný lékař |
 | GET, PUT `/pacienti/{id}/rezim-mereni` | Čtení individuálního režimu a data kontroly; změna lékař |
+| GET `/pacienti/{id}/leky` | Přehled léků; pacient / přiřazený lékař |
+| POST, PATCH `/pacienti/{id}/leky` | Zápis a úprava léků; léky na hypertenzi lékař, ostatní léky pacient |
+| GET `/pacienti/{id}/hmotnost` | Historie hmotnosti; pacient / přiřazený lékař |
+| POST `/pacienti/{id}/hmotnost` | Zápis hmotnosti podle posledního vážení; přiřazený lékař |
 | GET, PUT `/pacienti/{id}/limity` | Zobrazení a nastavení limitů | Čtení pacient/lékař, změna lékař |
 | GET `/pacienti/{id}/alerty` | Seznam interních alertů | Pouze přiřazený lékař; pacient vidí jen obecnou výzvu ke kontaktu s lékařem (návrh) |
 | PATCH `/alerty/{id}` | Změna stavu alertu | Přiřazený lékař |
