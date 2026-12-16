@@ -98,4 +98,4 @@ HTTPS/TLS, krátce platné přístupové tokeny, bezpečně uložené obnovovac�
 - `sessionId` mapuje na `seance_id`, `readingOrder` na `poradi_v_seanci` (1 nebo 2), `note` na `poznamka`. Každé měření má vlastní UUID; dvojice má společnou seanci.
 - Výchozí horní tlak 135/85, dolní 110/70, tep ≤55 nebo ≥100; konkrétní pravidlo kombinace systolického a diastolického limitu a minimální počet vzorků musí potvrdit tým. Bez měření 14 dní kontroluje plánovaná úloha, nikoli příjem měření.
 - Registrace: návrh POST `/auth/register` pouze pro pacientský účet; role lékaře a administrátora nelze přidělit vlastní registrací. Způsob propojení s NIS řeší role 4.
-- Rozpor: společný katalog FP-S04, rozhodnutí 37 a Vzkazy 26.11. nepožadují urgentní alert lékaři, klinický přehled a Maky/07 jej požadují. V3 přednostně používá katalog; tým musí potvrdit.
+- Vyřešeno 16. 12.: tým potvrdil, že při jednotlivé hodnotě ≥ 180/110 urgentní alert lékaři nevzniká (pouze pokyn pacientovi volat 155), v souladu s katalogem FP-S04 a rozhodnutím 37.

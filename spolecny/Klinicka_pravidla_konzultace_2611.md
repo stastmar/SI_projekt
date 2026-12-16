@@ -5,8 +5,8 @@ Tento přehled převádí odpovědi a náměty ze zápisu [Konzultace_lekar_2611
 ## Upozornění a vyhodnocení tlaku
 
 - **Běžný lékařský alert:** podle dopadové tabulky v zápisu vzniká pouze z týdenního průměru (FP-S04). Průměr se počítá z ranních a večerních měření za několik po sobě jdoucích dnů. Lékař uvedl, že pro komunikaci s ním postačí také průměr za 3 dny; třídenní průměr proto může sloužit jako komunikační výstup, nenahrazuje však pravidlo týdenního alertu.
-- **Kritická jednotlivá hodnota:** při tlaku ≥ 180/110 mmHg aplikace ihned vyzve pacienta, aby volal záchrannou službu 155, a to i bez příznaků. Současně se odešle urgentní alert lékaři.
-- **Eskalace:** eskalace urgentního alertu na zástupce lékaře se ruší. Lékařský alert zůstává zachován.
+- **Kritická jednotlivá hodnota:** při tlaku ≥ 180/110 mmHg aplikace ihned vyzve pacienta, aby volal záchrannou službu 155, a to i bez příznaků. Alert lékaři nevzniká; lékař hodnotu uvidí v týdenním výstupu (potvrzeno týmem 16. 12.).
+- **Eskalace:** urgentní alert lékaři ani jeho eskalace na zástupce lékaře se nepoužívají. Lékař dostává pouze alerty z týdenního průměru, po 14 dnech bez měření a při opakovaném nepravidelném rytmu.
 - **Chybějící měření:** klinický alert lékaři po 14 dnech bez měření (FP-S09).
 - **Nepravidelný rytmus:** při opakovaném nepravidelném rytmu se upozorní lékař (FP-S10).
 - **Výchozí limity:** dolní tlaková hranice ≤ 110/70 mmHg; dolní tepová hranice ≤ 55/min a horní tepová hranice ≥ 100/min. Limity se vztahují k nastavení lékaře.

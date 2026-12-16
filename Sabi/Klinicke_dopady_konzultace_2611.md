@@ -7,11 +7,11 @@ Tento doplněk sjednocuje návrh webového portálu a stavový diagram alertu se
 | Událost | Požadované chování |
 |---|---|
 | Běžný tlakový alert | Vzniká z týdenního průměru ranních a večerních měření. Třídenní průměr je přijatelný jako výstup pro komunikaci s lékařem, nikoliv jako náhrada týdenního alertu. |
-| Jednotlivý tlak ≥ 180/110 mmHg | Pacientská aplikace ihned vyzve pacienta volat 155, i bez příznaků. Současně se odešle urgentní alert přiřazenému lékaři. |
+| Jednotlivý tlak ≥ 180/110 mmHg | Pacientská aplikace ihned vyzve pacienta volat 155, i bez příznaků. Alert lékaři nevzniká; lékař hodnotu uvidí v týdenním výstupu. |
 | Chybějící měření | Klinický alert lékaři po 14 dnech bez měření. |
 | Opakovaný nepravidelný rytmus | Upozornění lékaři. |
 
-Eskalace urgentního alertu na zástupce lékaře se ruší. Nepoužívá se ani předání po 2 hodinách, ani předání mimo ordinační dobu. Platné stavy alertu jsou: Vytvořen, Odeslán lékaři, Zobrazen, Řeší se, Vyřešen a Zrušen.
+Urgentní alert lékaři i jeho eskalace na zástupce lékaře se ruší (potvrzeno týmem 16. 12.). Nepoužívá se ani předání po 2 hodinách, ani předání mimo ordinační dobu. Platné stavy alertu jsou: Vytvořen, Odeslán lékaři, Zobrazen, Řeší se, Vyřešen a Zrušen.
 
 ## Zobrazení v portálu
 

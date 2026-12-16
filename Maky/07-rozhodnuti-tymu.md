@@ -6,7 +6,7 @@ Tento dokument zachycuje týmová provozní a technická rozhodnutí. Klinická 
 
 | Oblast | Týmové rozhodnutí / stav |
 |---|---|
-| Upozornění na tlak | Týdenní přehled; pacientské upozornění při vysokém výsledku, opakování vysokého výsledku při dalším měření a výrazném rozdílu mezi měřeními v jednom dni. Týdenní přehled lze exportovat pro lékaře. Klinický alert se však řídí lékařským zápisem: běžný alert z týdenního průměru, urgentní alert při jednotlivém tlaku ≥ 180/110. |
+| Upozornění na tlak | Týdenní přehled; pacientské upozornění při vysokém výsledku, opakování vysokého výsledku při dalším měření a výrazném rozdílu mezi měřeními v jednom dni. Týdenní přehled lze exportovat pro lékaře. Klinický alert se však řídí lékařským zápisem: běžný alert pouze z týdenního průměru; při jednotlivém tlaku ≥ 180/110 jen pokyn pacientovi volat 155, bez alertu lékaři. |
 | Chybějící měření | Klinický alert lékaři po 14 dnech bez měření. Odděleně týmově: tři připomínky po zmeškaném individuálně naplánovaném termínu; přesné časové rozestupy nejsou určeny. |
 | Tepová frekvence | Ukládají se dolní a horní limity podle lékařského zápisu: dolní ≤ 55/min, horní ≥ 100/min. |
 | Režim měření | Lékař určuje režim a četnost individuálně; běžně alespoň jednou týdně. Nejméně 7 dní před kontrolou se plánuje měření ráno a večer. Pacient si v rámci lékařem nastaveného režimu může volit konkrétní dny v kalendáři. |
@@ -23,7 +23,7 @@ Tento dokument zachycuje týmová provozní a technická rozhodnutí. Klinická 
 1. Lékařský alert při neaktivitě po 14 dnech není totéž co tři pacientské připomínky po zmeškaném naplánovaném měření.
 2. Lékařský zápis uvádí běžně alespoň jedno měření týdně a individuální režim. Minimum dvou měřicích dnů týdně není klinicky potvrzeno a není zde stanoveno jako závazné minimum.
 3. Běžný lékařský alert se vyhodnocuje z týdenního průměru; třídenní průměr může sloužit pro komunikaci s lékařem. Jednotlivý tlak ≥ 180/110 je samostatná urgentní výjimka.
-4. Při urgentní hodnotě pacient volá 155 a lékaři se odešle urgentní alert. Eskalace na zástupce lékaře se ruší.
+4. Při urgentní hodnotě pacient volá 155. Urgentní alert lékaři se neodesílá a eskalace na zástupce lékaře se ruší (potvrzeno týmem 16. 12.).
 
 ## Otevřené technické návaznosti
 

@@ -47,7 +47,7 @@ Pouze syntetická data (NFP-14). Jde o kontrolu návrhu, nikoli provedené funk�
 | Režim měření | Připomínky odpovídají režimu a datu kontroly načteným z API; bez těchto dat se režim nevydává za pokyn lékaře. |
 | Dvě měření v seanci | Zachová se pořadí a vazba dvojice; výpočet průměru respektuje schválené pravidlo vyřazení. |
 | Poznámka k měření | Poznámka se bezpečně uloží a zobrazí, pokud bude doplněna do API/ER a společného JSON kontraktu. |
-| Autentizace | Mobilní klient používá pouze týmově zvolenou variantu OIDC nebo vlastní autentizace; tokeny a MFA odpovídají stejné specifikaci. |
+| Autentizace | Mobilní klient používá týmově zvolenou vlastní autentizační službu (registrace, přihlášení, MFA); tokeny a MFA odpovídají stejné specifikaci. |
 | Léky a hmotnost | Ověřit, že pacient může zapisovat pouze ostatní léky, léky na hypertenzi zapisuje lékař a hmotnost upravuje pouze lékař; pacientská aplikace nepovolí neoprávněnou změnu. |
 
 Jde o návrh testů, nikoli o provedené testování. Otevřené body a jejich vlastníci jsou uvedeni v [dopadu revize vyučujícího](06-revize-vyucujiciho-2026-12-07.md).
@@ -59,7 +59,7 @@ Jde o návrh testů, nikoli o provedené testování. Otevřené body a jejich v
 | Příprava před měřením | Průvodce zobrazí 30 minut bez fyzické námahy a vyžádá 5 minut klidu vsedě s opřenými zády; časomíra odměří 5 minut. |
 | Dvě měření | Aplikace provede ranní/večerní seanci před léky; druhé měření následuje 1–2 minuty po prvním. Obě hodnoty se uloží se zachovaným pořadím. |
 | Týdenní/3denní průměr | Běžný lékařský alert se vyhodnotí z týdenního průměru; třídenní průměr lze připravit pro komunikaci s lékařem, nikoli jako náhradu týdenního alertu. |
-| Kritická hodnota | Při jednotlivém tlaku ≥ 180/110 se zobrazí pokyn ihned volat 155 (i bez příznaků) a vytvoří se urgentní alert lékaři; eskalace na zástupce se neprovádí. |
+| Kritická hodnota | Při jednotlivém tlaku ≥ 180/110 se zobrazí pokyn ihned volat 155 (i bez příznaků); urgentní alert lékaři ani eskalace na zástupce nevznikají. |
 | Chybějící měření | Klinický alert lékaři vznikne po 14 dnech bez měření; tři týmové připomínky po zmeškaném termínu jsou samostatné a jejich rozestupy nejsou určeny. |
 | Poznámka k měření | Poznámka s pocity, stresem, léky a okolnostmi se uloží a zobrazí v lékařském týdenním výstupu. |
 | Týdenní výstup | Obsahuje denní měření, čas, poznámky, přehled energetických nápojů a soli a orientační statistiku. |

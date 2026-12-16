@@ -25,7 +25,7 @@ FP-A01 přihlášení; A02 ruční měření; A03–A04 párování a přenos; A
 Klinická pravidla vycházejí ze zápisu [Konzultace_lekar_2611.docx](../spolecny/Konzultace_lekar_2611.docx) a mají přednost před dřívějšími pracovními odhady:
 
 - Běžný lékařský alert se vyhodnocuje z týdenního průměru ranních a večerních měření. Lékař uvedl, že pro komunikaci s ním postačí také průměr za 3 dny; třídenní průměr však nenahrazuje pravidlo alertu z týdenního průměru.
-- Při jednotlivém tlaku ≥ 180/110 aplikace vyzve pacienta, aby ihned volal 155, i bez příznaků; současně vzniká urgentní alert lékaři. Ruší se pouze eskalace alertu na zástupce lékaře.
+- Při jednotlivém tlaku ≥ 180/110 aplikace vyzve pacienta, aby ihned volal 155, i bez příznaků. Urgentní alert lékaři ani eskalace na zástupce lékaře nevznikají; lékař hodnotu uvidí v týdenním výstupu.
 - Upozornění lékaři na chybějící měření nastává po 14 dnech bez měření.
 - Výchozí dolní hranice jsou tlak ≤ 110/70 a tep ≤ 55; horní hranice tepu je ≥ 100.
 - Režim měření nastavuje lékař individuálně. Jinak se měří alespoň jednou týdně; nejméně 7 dní před kontrolou se plánuje měření ráno a večer.

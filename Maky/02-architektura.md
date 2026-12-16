@@ -40,7 +40,7 @@ Před implementací je nutné sladit datový kontrakt mobilní aplikace s ER/API
 - **Režim a kontrola:** aplikace potřebuje načítat verzovaný režim měření a datum další kontroly, aby připomínky odpovídaly pokynu lékaře. V aktuálním ER/API tato data nemají potvrzené úložiště ani endpoint.
 - **Alerty a offline režim:** pravidla týdenního průměru, urgentního jednotlivého měření a pokynů pro pacienta musí mít jediný zdroj pravdy v API/klinické konfiguraci. Offline cache musí nést verzi a stáří pravidel; při chybějící či zastaralé cache aplikace nesmí prezentovat neověřený limit jako platný.
 - **Léky a hmotnost:** návrhové ER/API byly doplněny o přehled léků a hmotnosti. Léky na hypertenzi zapisuje lékař, ostatní léky pacient; hmotnost zapisuje/upravuje lékař. Mobilní klient respektuje tato oprávnění a nesmí pacientovi nabídnout úpravu hmotnosti ani léků na hypertenzi.
-- **Autentizace:** komponentový diagram uvádí OIDC/TOTP, zatímco API/DB vlastní login, heslo a MFA. Tým musí zvolit jednu variantu; mobilní klient nemůže současně implementovat obě jako závazný kontrakt.
+- **Autentizace:** tým 16. 12. zvolil vlastní autentizační službu (registrace, přihlášení, tokeny, MFA) podle návrhu API/DB v3; OIDC/Keycloak se nepoužívá.
 
 Žádná z těchto změn se nepovažuje za implementovanou, dokud ji nepotvrdí odpovědné role a společná dokumentace.
 
@@ -56,7 +56,7 @@ Mobilní datový model a kontrakt API musí umožnit:
 
 Klinické výpočty a upozornění:
 - běžný lékařský alert se vyhodnocuje z týdenního průměru ranních a večerních měření; pro komunikaci s lékařem postačí také průměr za 3 dny, který ale nenahrazuje týdenní alert;
-- při jednotlivém tlaku ≥ 180/110 se pacientovi zobrazí pokyn ihned volat 155 a vzniká urgentní alert lékaři; ruší se pouze eskalace na zástupce;
+- při jednotlivém tlaku ≥ 180/110 se pacientovi zobrazí pokyn ihned volat 155; urgentní alert lékaři ani eskalace na zástupce nevznikají (lékař hodnotu uvidí v týdenním výstupu);
 - alert lékaři při neaktivitě nastává po 14 dnech bez měření;
 - výchozí dolní hranice: tlak ≤ 110/70 a tep ≤ 55; horní hranice tepu ≥ 100.
 

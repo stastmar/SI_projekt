@@ -7,7 +7,7 @@ Tento dokument eviduje dopady revize na pacientskou mobilní aplikaci. Klinická
 | Oblast | Platné pravidlo | Dopad na roli 1 |
 |---|---|---|
 | Běžný alert tlaku | Alert vychází z týdenního průměru ranních a večerních měření. Třídenní průměr je přijatelný pro komunikaci s lékařem, nikoliv jako náhrada týdenního alertu. | Mobil zobrazuje souhrn a data podle API; klinický výpočet neprovádí lokálně. |
-| Kritická hodnota | Jednotlivý tlak ≥ 180/110 mmHg: pacient má ihned volat 155 i bez příznaků a server odešle urgentní alert lékaři. | Mobil musí zobrazit schválený urgentní pokyn; interní alert není pacientskou notifikací. |
+| Kritická hodnota | Jednotlivý tlak ≥ 180/110 mmHg: pacient má ihned volat 155 i bez příznaků. Server urgentní alert lékaři nevytváří; lékař hodnotu uvidí v týdenním výstupu (týmové rozhodnutí 16. 12.). | Mobil musí zobrazit schválený urgentní pokyn; interní alert není pacientskou notifikací. |
 | Eskalace | Eskalace na zástupce lékaře se ruší. | GUI ani mobilní dokumentace nesmí slibovat předání zástupci. |
 | Neaktivita | Klinický alert lékaři po 14 dnech bez měření. | Mobil zobrazuje stav plánu; alert vyhodnocuje server. |
 | Tep | Dolní limit ≤ 55/min a horní limit ≥ 100/min. | Limity musí být dostupné z API; do té doby se nevymýšlí lokální hranice. |
